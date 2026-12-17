@@ -1,0 +1,491 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>하이원 실시간 슬로프 웹캠 지도 · 2026-2027 가족 하이원 겨울 여행</title>
+  <style>
+    :root {
+      --primary: #0284c7;
+      --primary-dark: #0369a1;
+      --bg: #f1f5f9;
+      --card: #ffffff;
+      --text: #0f172a;
+      --muted: #64748b;
+      --border: #e2e8f0;
+      --pin: #dc2626;
+    }
+    * { box-sizing: border-box; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      margin: 0;
+      padding: 12px 12px 48px;
+      line-height: 1.45;
+    }
+    .container {
+      max-width: 620px;
+      margin: 0 auto;
+    }
+
+    /* 컴팩트 상단 바 — 모바일에서 지도가 바로 보이도록 높이 최소화 */
+    .top-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+    .back-link {
+      text-decoration: none;
+      color: var(--primary-dark);
+      font-weight: 800;
+      font-size: 0.88rem;
+    }
+    .top-right {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .clock-pill {
+      font-size: 0.74rem;
+      font-weight: 700;
+      color: #334155;
+      background: #ffffff;
+      border: 1px solid var(--border);
+      padding: 4px 9px;
+      border-radius: 999px;
+    }
+    .mini-ext {
+      text-decoration: none;
+      font-size: 0.74rem;
+      font-weight: 700;
+      color: var(--primary-dark);
+      background: #e0f2fe;
+      padding: 4px 9px;
+      border-radius: 999px;
+    }
+
+    /* 메인 슬로프 지도 카드 */
+    .map-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      overflow: hidden;
+      margin-bottom: 14px;
+      box-shadow: 0 6px 20px rgba(15, 23, 42, 0.08);
+    }
+    .map-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 12px 15px 10px;
+      background: linear-gradient(135deg, #0f172a 0%, #0369a1 70%, #0284c7 100%);
+      color: #ffffff;
+    }
+    .map-head-title {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      margin: 0;
+      font-size: 1rem;
+      font-weight: 800;
+    }
+    .live-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 999px;
+      background: #ef4444;
+      box-shadow: 0 0 0 3px rgba(239, 68, 68, 0.38);
+      animation: pulse 1.6s infinite;
+      flex-shrink: 0;
+    }
+    @keyframes pulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.55; transform: scale(0.86); }
+    }
+    .map-head-sub {
+      font-size: 0.74rem;
+      color: rgba(255, 255, 255, 0.9);
+      white-space: nowrap;
+    }
+
+    .map-stage {
+      position: relative;
+      width: 100%;
+      background: #e8f1fa;
+      user-select: none;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .map-stage img {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    /* 1~18번 클릭 핀 */
+    .map-pin {
+      position: absolute;
+      transform: translate(-50%, -50%);
+      width: 5.4%;
+      aspect-ratio: 1 / 1;
+      min-width: 24px;
+      min-height: 24px;
+      border-radius: 999px;
+      background: #d92626;
+      color: #ffffff;
+      border: 1.5px solid rgba(255, 255, 255, 0.95);
+      box-shadow: 0 2px 7px rgba(15, 23, 42, 0.36);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: clamp(10px, 2.7vw, 13px);
+      font-weight: 800;
+      text-decoration: none;
+      line-height: 1;
+      cursor: pointer;
+      transition: transform 0.14s ease, background 0.14s ease, box-shadow 0.14s ease;
+      z-index: 2;
+    }
+    .map-pin:hover,
+    .map-pin:focus-visible,
+    .map-pin.highlight {
+      transform: translate(-50%, -50%) scale(1.25);
+      background: #0284c7;
+      box-shadow: 0 0 0 4px rgba(2, 132, 199, 0.32), 0 4px 12px rgba(15, 23, 42, 0.4);
+      z-index: 10;
+      outline: none;
+    }
+    .map-pin:active {
+      transform: translate(-50%, -50%) scale(1.1);
+    }
+
+    .map-foot {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 10px 14px;
+      background: #f8fafc;
+      border-top: 1px solid var(--border);
+      font-size: 0.76rem;
+      color: var(--muted);
+      flex-wrap: wrap;
+    }
+    .map-foot strong {
+      color: var(--text);
+    }
+
+    /* 하단 번호별 목록 카드 */
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 14px;
+      margin-bottom: 12px;
+      box-shadow: 0 3px 10px rgba(15, 23, 42, 0.05);
+    }
+    .section-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 10px;
+      flex-wrap: wrap;
+    }
+    .section-head h2 {
+      margin: 0;
+      font-size: 0.96rem;
+    }
+    .weather-link {
+      text-decoration: none;
+      font-size: 0.76rem;
+      font-weight: 700;
+      color: #0369a1;
+      background: #f0f9ff;
+      border: 1px solid #bae6fd;
+      padding: 4px 9px;
+      border-radius: 999px;
+    }
+
+    .filter-row {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+      margin-bottom: 11px;
+    }
+    .chip {
+      border: 1px solid var(--border);
+      background: #f8fafc;
+      color: var(--text);
+      border-radius: 999px;
+      padding: 5px 11px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .chip.active {
+      background: var(--primary);
+      color: #ffffff;
+      border-color: var(--primary);
+    }
+
+    .cam-list {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+    }
+    @media (max-width: 440px) {
+      .cam-list { grid-template-columns: 1fr; }
+    }
+    .cam-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 9px 11px;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      background: #ffffff;
+      text-decoration: none;
+      color: inherit;
+      transition: border-color 0.14s ease, background 0.14s ease;
+    }
+    .cam-row:hover {
+      border-color: #7dd3fc;
+      background: #f0f9ff;
+    }
+    .cam-row-left {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      min-width: 0;
+    }
+    .num-circle {
+      width: 24px;
+      height: 24px;
+      border-radius: 999px;
+      background: #dc2626;
+      color: #ffffff;
+      font-size: 0.74rem;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .cam-text {
+      min-width: 0;
+    }
+    .cam-title-line {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      flex-wrap: wrap;
+    }
+    .cam-name {
+      font-size: 0.85rem;
+      font-weight: 800;
+      color: var(--text);
+    }
+    .badge {
+      font-size: 0.66rem;
+      font-weight: 800;
+      padding: 1px 6px;
+      border-radius: 999px;
+    }
+    .badge-초급 { background: #dcfce7; color: #15803d; }
+    .badge-중급 { background: #dbeafe; color: #1d4ed8; }
+    .badge-상급 { background: #fee2e2; color: #b91c1c; }
+    .badge-베이스 { background: #f3e8ff; color: #7e22ce; }
+    .badge-정상 { background: #fef3c7; color: #b45309; }
+    .cam-open {
+      font-size: 0.78rem;
+      font-weight: 800;
+      color: var(--primary);
+      flex-shrink: 0;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="top-bar">
+      <a class="back-link" href="./index.html">← 메인으로</a>
+      <div class="top-right">
+        <span class="clock-pill" id="clockPill">실시간</span>
+        <a class="mini-ext" href="https://www.high1.com/ski/slopeView.do?key=748&mode=p" target="_blank" rel="noopener noreferrer">공식 사이트 ↗</a>
+      </div>
+    </div>
+
+    <!-- 하이원 슬로프 실시간 웹캠 지도 -->
+    <section class="map-card">
+      <div class="map-head">
+        <h1 class="map-head-title"><span class="live-dot"></span> 하이원 실시간 슬로프 웹캠</h1>
+        <span class="map-head-sub">번호 클릭 → 바로 재생</span>
+      </div>
+
+      <div class="map-stage" id="mapStage">
+        <img src="./images/high1-slope-map.jpg" alt="하이원 스키장 1~18번 실시간 웹캠 슬로프 지도" />
+      </div>
+
+      <div class="map-foot">
+        <span>🔴 지도의 <strong>1~18번</strong>을 누르면 하이원 공식 웹캠이 바로 열립니다</span>
+        <span>※ 30초 재생 후 자동 종료</span>
+      </div>
+    </section>
+
+    <!-- 번호별 웹캠 빠른 목록 -->
+    <section class="card">
+      <div class="section-head">
+        <h2>번호별 웹캠 바로가기 (1~18)</h2>
+        <a class="weather-link" href="https://weather.naver.com/today/01770253" target="_blank" rel="noopener noreferrer">🌡️ 고한 날씨 ↗</a>
+      </div>
+
+      <div class="filter-row" id="filterRow">
+        <button type="button" class="chip active" data-filter="전체">전체 18개</button>
+        <button type="button" class="chip" data-filter="추천">⭐ 가족 추천 (초급)</button>
+        <button type="button" class="chip" data-filter="정상베이스">🏔️ 정상 · 베이스</button>
+        <button type="button" class="chip" data-filter="중상급">🔵 중 · 상급</button>
+      </div>
+
+      <div class="cam-list" id="camList"></div>
+    </section>
+  </div>
+
+  <script>
+    // 하이원 공식 홈페이지 winCamOpen(ch)와 동일한 개별 웹캠 팝업 주소
+    function getCamUrl(ch) {
+      return `http://www.high1.com/webcam/pop_webcam.do?ch=${ch}`;
+    }
+
+    const CAMERAS = [
+      { id: 1,  name: "제우스2번 슬로프 입구", level: "초급",   zone: "초급",       rec: true,  x: 47.01, y: 11.45 },
+      { id: 2,  name: "헤라2번 슬로프 입구",   level: "중급",   zone: "중상급",     rec: false, x: 50.22, y: 15.35 },
+      { id: 3,  name: "하이원 탑",             level: "정상",   zone: "정상베이스", rec: true,  x: 54.69, y: 14.23 },
+      { id: 4,  name: "아테나1번 슬로프",      level: "중급",   zone: "중상급",     rec: false, x: 66.63, y: 29.80 },
+      { id: 5,  name: "마운틴 허브 베이스",    level: "베이스", zone: "정상베이스", rec: false, x: 63.17, y: 34.85 },
+      { id: 6,  name: "아테나2번 슬로프",      level: "초급",   zone: "초급",       rec: true,  x: 69.15, y: 40.08 },
+      { id: 7,  name: "마운틴 베이스",         level: "베이스", zone: "정상베이스", rec: true,  x: 81.35, y: 67.89 },
+      { id: 8,  name: "아테나2번 슬로프 하단", level: "초급",   zone: "초급",       rec: true,  x: 77.39, y: 69.92 },
+      { id: 9,  name: "빅토리아 상단",         level: "상급",   zone: "중상급",     rec: false, x: 14.91, y: 23.16 },
+      { id: 10, name: "제우스 2번",            level: "초급",   zone: "초급",       rec: true,  x: 38.40, y: 36.50 },
+      { id: 11, name: "밸리 허브 베이스",      level: "베이스", zone: "정상베이스", rec: false, x: 44.01, y: 43.12 },
+      { id: 12, name: "빅토리아1번 슬로프",    level: "상급",   zone: "중상급",     rec: false, x: 47.44, y: 45.88 },
+      { id: 13, name: "제우스3번 슬로프",      level: "초급",   zone: "초급",       rec: true,  x: 39.65, y: 51.15 },
+      { id: 14, name: "제우스3번 중단부",      level: "초급",   zone: "초급",       rec: true,  x: 42.17, y: 55.75 },
+      { id: 15, name: "아폴로4번 중단부",      level: "중급",   zone: "중상급",     rec: false, x: 55.38, y: 58.95 },
+      { id: 16, name: "아폴로 베이스",         level: "베이스", zone: "정상베이스", rec: false, x: 46.15, y: 70.15 },
+      { id: 17, name: "제우스3번 하단",        level: "초급",   zone: "초급",       rec: true,  x: 46.72, y: 81.42 },
+      { id: 18, name: "밸리 베이스",           level: "베이스", zone: "정상베이스", rec: false, x: 39.65, y: 84.17 }
+    ];
+
+    const mapStage = document.getElementById("mapStage");
+    const camList = document.getElementById("camList");
+    const clockPill = document.getElementById("clockPill");
+    const pinMap = new Map();
+    let activeFilter = "전체";
+
+    function updateClock() {
+      const now = new Date();
+      const pad = (n) => String(n).padStart(2, "0");
+      clockPill.textContent = `${now.getMonth() + 1}/${now.getDate()} ${pad(now.getHours())}:${pad(now.getMinutes())}`;
+    }
+    updateClock();
+    setInterval(updateClock, 15000);
+
+    // 지도 위 1~18번 클릭 핀 생성
+    CAMERAS.forEach((cam) => {
+      const a = document.createElement("a");
+      a.className = "map-pin";
+      a.href = getCamUrl(cam.id);
+      a.target = "_blank";
+      a.rel = "noopener noreferrer";
+      a.style.left = `${cam.x}%`;
+      a.style.top = `${cam.y}%`;
+      a.textContent = String(cam.id);
+      a.title = `${cam.id}번 ${cam.name} 실시간 웹캠 보기`;
+      a.setAttribute("aria-label", `${cam.id}번 ${cam.name} 실시간 웹캠 보기`);
+      mapStage.appendChild(a);
+      pinMap.set(cam.id, a);
+    });
+
+    function getFiltered() {
+      if (activeFilter === "추천") return CAMERAS.filter((c) => c.rec);
+      if (activeFilter === "정상베이스") return CAMERAS.filter((c) => c.zone === "정상베이스");
+      if (activeFilter === "중상급") return CAMERAS.filter((c) => c.zone === "중상급");
+      return CAMERAS;
+    }
+
+    function renderList() {
+      const list = getFiltered();
+      camList.innerHTML = "";
+      list.forEach((cam) => {
+        const a = document.createElement("a");
+        a.className = "cam-row";
+        a.href = getCamUrl(cam.id);
+        a.target = "_blank";
+        a.rel = "noopener noreferrer";
+
+        const left = document.createElement("div");
+        left.className = "cam-row-left";
+
+        const num = document.createElement("span");
+        num.className = "num-circle";
+        num.textContent = String(cam.id);
+
+        const text = document.createElement("div");
+        text.className = "cam-text";
+
+        const line = document.createElement("div");
+        line.className = "cam-title-line";
+
+        const name = document.createElement("span");
+        name.className = "cam-name";
+        name.textContent = cam.name;
+
+        const badge = document.createElement("span");
+        badge.className = `badge badge-${cam.level}`;
+        badge.textContent = cam.level;
+
+        line.appendChild(name);
+        line.appendChild(badge);
+        text.appendChild(line);
+
+        left.appendChild(num);
+        left.appendChild(text);
+
+        const openCue = document.createElement("span");
+        openCue.className = "cam-open";
+        openCue.textContent = "보기 ↗";
+
+        a.appendChild(left);
+        a.appendChild(openCue);
+
+        a.addEventListener("mouseenter", () => {
+          const pin = pinMap.get(cam.id);
+          if (pin) pin.classList.add("highlight");
+        });
+        a.addEventListener("mouseleave", () => {
+          const pin = pinMap.get(cam.id);
+          if (pin) pin.classList.remove("highlight");
+        });
+
+        camList.appendChild(a);
+      });
+    }
+
+    document.querySelectorAll("#filterRow .chip").forEach((chip) => {
+      chip.addEventListener("click", () => {
+        document.querySelectorAll("#filterRow .chip").forEach((c) => c.classList.remove("active"));
+        chip.classList.add("active");
+        activeFilter = chip.dataset.filter;
+        renderList();
+      });
+    });
+
+    renderList();
+  </script>
+</body>
+</html>

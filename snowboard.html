@@ -1,0 +1,737 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="referrer" content="origin" />
+  <title>하이원 스노우보드 4단계 학습 가이드</title>
+  <style>
+    :root {
+      --primary: #0284c7;
+      --primary-dark: #0369a1;
+      --primary-soft: #e0f2fe;
+      --bg: #f0f9ff;
+      --card: #ffffff;
+      --text: #0f172a;
+      --muted: #475569;
+      --border: #e2e8f0;
+      --success: #10b981;
+      --danger: #be123c;
+    }
+    * { box-sizing: border-box; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      margin: 0;
+      padding: 16px 16px 96px;
+      line-height: 1.6;
+      min-height: 100vh;
+    }
+    .container {
+      max-width: 720px;
+      margin: 0 auto;
+    }
+    .top-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 12px;
+    }
+    .back-link {
+      display: inline-block;
+      text-decoration: none;
+      color: var(--primary);
+      font-weight: 700;
+      font-size: 0.9rem;
+    }
+    .page-counter {
+      font-size: 0.84rem;
+      font-weight: 700;
+      color: var(--primary-dark);
+      background: var(--primary-soft);
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+    header {
+      background: linear-gradient(135deg, #0284c7, #0369a1);
+      color: white;
+      padding: 20px 22px;
+      border-radius: 16px;
+      margin-bottom: 14px;
+      box-shadow: 0 4px 14px rgba(2, 132, 199, 0.22);
+    }
+    header h1 { margin: 0 0 6px; font-size: 1.4rem; letter-spacing: -0.02em; }
+    header p { margin: 0; opacity: 0.92; font-size: 0.92rem; }
+    .progress-box {
+      background: rgba(255, 255, 255, 0.2);
+      border-radius: 10px;
+      padding: 10px 14px;
+      margin-top: 12px;
+      font-weight: bold;
+      font-size: 0.9rem;
+    }
+    .progress-bar-bg {
+      width: 100%;
+      height: 7px;
+      background: rgba(255, 255, 255, 0.3);
+      border-radius: 999px;
+      overflow: hidden;
+      margin-top: 6px;
+    }
+    .progress-bar-fill {
+      height: 100%;
+      background: #4ade80;
+      width: 0%;
+      border-radius: 999px;
+      transition: width 0.25s ease;
+    }
+
+    /* 상단 단계 탭 */
+    .step-tabs {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 6px;
+      margin-bottom: 14px;
+    }
+    .step-tab {
+      border: 1px solid var(--border);
+      background: #ffffff;
+      color: var(--muted);
+      border-radius: 10px;
+      padding: 9px 4px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      text-align: center;
+      white-space: nowrap;
+    }
+    .step-tab:hover {
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+    .step-tab.active {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #ffffff;
+      box-shadow: 0 3px 8px rgba(2, 132, 199, 0.25);
+    }
+    .step-tab.completed:not(.active) {
+      background: #ecfdf5;
+      border-color: #a7f3d0;
+      color: #047857;
+    }
+
+    /* 단일 카드 영역 */
+    .card-stage {
+      touch-action: pan-y;
+    }
+    .card {
+      background: var(--card);
+      border-radius: 16px;
+      padding: 22px 20px;
+      box-shadow: 0 4px 16px rgba(15, 23, 42, 0.07);
+      border: 1px solid rgba(226, 232, 240, 0.85);
+      animation: fadeSlide 0.2s ease;
+    }
+    @keyframes fadeSlide {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .badge {
+      display: inline-block;
+      background: #e0f2fe;
+      color: var(--primary);
+      font-weight: 700;
+      font-size: 0.8rem;
+      padding: 4px 11px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+    .card h2 { margin: 0 0 10px; font-size: 1.22rem; letter-spacing: -0.01em; }
+    .card-desc { margin: 0 0 12px; color: var(--muted); font-size: 0.95rem; }
+
+    .guide-img-wrap {
+      margin-top: 10px;
+      border-radius: 12px;
+      overflow: hidden;
+      border: 1px solid #e2e8f0;
+      background: #f8fafc;
+    }
+    .guide-img {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+    .guide-caption {
+      margin: 10px 0 0;
+      font-size: 0.88rem;
+      color: var(--muted);
+    }
+
+    .safety-box {
+      background: #fff1f2;
+      border: 1px solid #fecdd3;
+      border-radius: 12px;
+      padding: 14px 16px;
+      margin-top: 16px;
+    }
+    .safety-badge {
+      display: inline-block;
+      background: #ffe4e6;
+      color: #be123c;
+      font-weight: 700;
+      font-size: 0.78rem;
+      padding: 3px 10px;
+      border-radius: 999px;
+      margin-bottom: 6px;
+    }
+    .safety-box h3 {
+      margin: 0 0 8px;
+      font-size: 1rem;
+      color: #be123c;
+    }
+    .safety-box ul {
+      margin: 0;
+      padding-left: 20px;
+      font-size: 0.9rem;
+      color: #881337;
+    }
+    .safety-box li { margin-bottom: 4px; }
+    .safety-box li:last-child { margin-bottom: 0; }
+
+    .cue {
+      background: #fef9c3;
+      border-left: 4px solid #eab308;
+      padding: 11px 14px;
+      border-radius: 6px;
+      margin: 12px 0;
+      font-size: 0.95rem;
+      color: #713f12;
+    }
+    .video-box {
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 10px;
+      padding: 12px 14px;
+      margin: 12px 0 16px;
+    }
+    .video-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .video-label {
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--text);
+    }
+    .video-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: #ef4444;
+      color: #ffffff;
+      border: none;
+      text-decoration: none;
+      font-size: 0.85rem;
+      font-weight: 700;
+      padding: 8px 14px;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: opacity 0.15s ease, background 0.15s ease;
+    }
+    .video-btn.open {
+      background: #475569;
+    }
+    .video-btn:hover { opacity: 0.92; }
+    .video-btn:active { opacity: 0.85; }
+    .video-player-wrap {
+      margin-top: 12px;
+      border-radius: 10px;
+      overflow: hidden;
+      background: #000000;
+      aspect-ratio: 16 / 9;
+      width: 100%;
+    }
+    .video-player-wrap iframe {
+      width: 100%;
+      height: 100%;
+      border: 0;
+      display: block;
+    }
+    .video-fallback {
+      margin-top: 8px;
+      text-align: right;
+      font-size: 0.8rem;
+    }
+    .video-fallback a {
+      color: var(--muted);
+      text-decoration: underline;
+    }
+    .video-file-notice {
+      margin-top: 12px;
+      padding: 12px 14px;
+      border-radius: 10px;
+      background: #fff7ed;
+      border: 1px solid #fed7aa;
+      color: #9a3412;
+      font-size: 0.85rem;
+      line-height: 1.5;
+    }
+    .video-file-notice a {
+      display: inline-block;
+      margin-top: 8px;
+      background: #ef4444;
+      color: #ffffff;
+      text-decoration: none;
+      font-weight: 700;
+      padding: 7px 12px;
+      border-radius: 8px;
+    }
+
+    .mission-title {
+      font-size: 0.86rem;
+      font-weight: 700;
+      color: var(--muted);
+      margin: 0 0 8px;
+    }
+    .mission-list {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      overflow: hidden;
+    }
+    .mission-list li {
+      padding: 12px 14px;
+      border-bottom: 1px solid #f1f5f9;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background: #ffffff;
+      cursor: pointer;
+    }
+    .mission-list li:last-child { border-bottom: none; }
+    .mission-list li.checked { background: #f0fdf4; }
+    input[type="checkbox"] {
+      width: 19px;
+      height: 19px;
+      accent-color: var(--primary);
+      flex-shrink: 0;
+      cursor: pointer;
+    }
+    .mission-list label { flex: 1; cursor: pointer; font-size: 0.94rem; }
+    .done-text { text-decoration: line-through; color: var(--muted); }
+
+    .step-complete-banner {
+      margin-top: 14px;
+      background: #ecfdf5;
+      border: 1px solid #a7f3d0;
+      color: #047857;
+      border-radius: 10px;
+      padding: 10px 14px;
+      font-size: 0.9rem;
+      font-weight: 700;
+      text-align: center;
+    }
+
+    .swipe-hint {
+      text-align: center;
+      font-size: 0.78rem;
+      color: #64748b;
+      margin-top: 10px;
+    }
+
+    /* 하단 고정 카드 네비게이션 */
+    .nav-bar {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(8px);
+      border-top: 1px solid var(--border);
+      padding: 12px 16px;
+      z-index: 10;
+    }
+    .nav-inner {
+      max-width: 720px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .nav-btn {
+      flex: 1;
+      border: none;
+      border-radius: 12px;
+      padding: 13px 16px;
+      font-size: 0.95rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform 0.12s ease, opacity 0.15s ease;
+    }
+    .nav-btn:active:not(:disabled) { transform: scale(0.98); }
+    .nav-btn.prev {
+      background: #e2e8f0;
+      color: var(--text);
+    }
+    .nav-btn.next {
+      background: var(--primary);
+      color: #ffffff;
+    }
+    .nav-btn:disabled {
+      opacity: 0.4;
+      cursor: not-allowed;
+    }
+    .dots {
+      display: flex;
+      gap: 6px;
+      align-items: center;
+      justify-content: center;
+      padding: 0 4px;
+    }
+    .dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 999px;
+      background: #cbd5e1;
+      transition: all 0.2s ease;
+    }
+    .dot.active {
+      width: 22px;
+      background: var(--primary);
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="top-bar">
+      <a class="back-link" href="./index.html">← 메인 선택 화면으로</a>
+      <span class="page-counter" id="pageCounter">1 / 5</span>
+    </div>
+
+    <header>
+      <h1>🏂 하이원 스노우보드 4단계 정복</h1>
+      <p>추천 코스: 아테나 3 → 제우스 2~3 | 목표: 백사이드 제어 &amp; 초급 S턴</p>
+      <div class="progress-box">
+        <div id="progressText">전체 미션 달성률: 0% (0 / 8)</div>
+        <div class="progress-bar-bg">
+          <div class="progress-bar-fill" id="progressBar"></div>
+        </div>
+      </div>
+    </header>
+
+    <nav class="step-tabs" id="stepTabs" aria-label="학습 단계 선택"></nav>
+
+    <main class="card-stage" id="cardStage"></main>
+    <div class="swipe-hint">좌우로 스와이프하거나 아래 버튼·키보드 화살표로 한 장씩 넘겨보세요</div>
+  </div>
+
+  <div class="nav-bar">
+    <div class="nav-inner">
+      <button type="button" class="nav-btn prev" id="prevBtn">← 이전</button>
+      <div class="dots" id="dots"></div>
+      <button type="button" class="nav-btn next" id="nextBtn">다음 →</button>
+    </div>
+  </div>
+
+  <script>
+    const slides = [
+      {
+        tabLabel: "용어·엣지",
+        type: "overview",
+        badge: "용어 & 엣지 한눈에 보기",
+        title: "스노우보드 펜듈럼(Pendulum)(낙엽) 기본 자세",
+        imgSrc: "./edge-guide.png",
+        imgAlt: "토우와 백사이드 자세 및 엣지 사용 안내 그림",
+        caption: "※ 보드를 경사면에 수직으로 세운 뒤, 붉게 표시된 긴 엣지 부분으로 눈을 잡으며 속도를 조절해요.",
+        safetyTitle: "슬로프 출발 전 3가지 약속",
+        safetyItems: [
+          "백사이드 출발·정지 전 뒤쪽 슬로프에 사람이 있는지 먼저 확인하기",
+          "넘어질 때 손목 짚지 않기 (주먹 쥐고 팔짱 끼듯 가슴으로)",
+          "슬로프 중앙에서 앉아 쉬지 않고 가장자리로 이동하기"
+        ]
+      },
+      {
+        tabLabel: "STEP 1",
+        type: "step",
+        stepIdx: 0,
+        step: "STEP 1",
+        title: "백사이드 슬립 & 정지 (아테나 3 하단)",
+        desc: "뒤쪽 슬로프 안전을 먼저 확인한 뒤, 무릎을 살짝 굽혀 정강이 쪽으로 기댄 느낌으로 백사이드 슬립과 정지 감각을 익힙니다.",
+        cue: "💬 코칭 멘트: \"뒤쪽 먼저 확인! 무릎 살짝 굽혀 정강이 쪽으로 기대며 엣지 세워 정지!\"",
+        videoTitle: "백사이드 슬립 구간 바로보기 02:00 (신택호TV)",
+        videoId: "j5oduJN8pbA",
+        videoStart: 120,
+        videoUrl: "https://www.youtube.com/watch?v=j5oduJN8pbA&t=120s",
+        missions: [
+          "뒤쪽 안전 확인 후 백사이드 슬립으로 내려오며 원하는 지점에서 정지 3회",
+          "엉덩이가 뒤로 빠지거나 상체가 무너지지 않고 일정한 자세 유지하기"
+        ]
+      },
+      {
+        tabLabel: "STEP 2",
+        type: "step",
+        stepIdx: 1,
+        step: "STEP 2",
+        title: "뒷낙엽 / 백사이드 펜듈럼",
+        desc: "백사이드 상태에서 가려는 방향으로 체중을 실으며 좌·우 사선 이동과 정지를 연결하고, 양발을 너무 넓게 벌리지 않으며 폭을 넓혀 갑니다.",
+        cue: "💬 코칭 멘트: \"가는 방향 보면서 체중 이동 후 백사이드 정지! 발 너무 넓게 벌리지 않기!\"",
+        videoTitle: "뒷낙엽 / 백사이드 펜듈럼 구간 바로보기 05:08 (신택호TV)",
+        videoId: "j5oduJN8pbA",
+        videoStart: 308,
+        videoUrl: "https://www.youtube.com/watch?v=j5oduJN8pbA&t=308s",
+        missions: [
+          "백사이드 상태에서 좌·우 사선 이동 후 슬립 정지 각 2회 연결하기",
+          "한쪽으로 체중이 과하게 쏠리지 않고 일정한 속도로 내려오기"
+        ]
+      },
+      {
+        tabLabel: "STEP 3",
+        type: "step",
+        stepIdx: 2,
+        step: "STEP 3",
+        title: "방향전환 / 갈란드 & 하프턴 (방향 전환 입문)",
+        desc: "데크를 일자로 만든 뒤 어깨와 상체 로테이션으로 턴의 후반부 반쪽(갈란드)을 매끄럽게 마무리합니다.",
+        cue: "💬 코칭 멘트: \"데크 일자 → 상체 로테이션으로 방향 전환, 하체는 리드 따라오게!\"",
+        videoTitle: "방향전환(갈란드) 구간 바로보기 07:10 (신택호TV)",
+        videoId: "j5oduJN8pbA",
+        videoStart: 430,
+        videoUrl: "https://www.youtube.com/watch?v=j5oduJN8pbA&t=430s",
+        missions: [
+          "데크 일자 만든 뒤 상체 로테이션으로 하프 턴 마무리 좌·우 연습하기",
+          "턴 마무리 후 백사이드 슬립으로 속도를 줄이며 정지하기"
+        ]
+      },
+      {
+        tabLabel: "STEP 4",
+        type: "step",
+        stepIdx: 3,
+        step: "STEP 4",
+        title: "초급 S턴 연결 (제우스 2~3)",
+        desc: "마스터한 토우사이드와 백사이드 동작을 로테이션으로 연결해 S턴을 만들고, 데크 일자 구간 속도감을 갈란드로 마무리합니다.",
+        cue: "💬 코칭 멘트: \"항상 데크 중심에! 일자 구간 속도감은 갈란드로 정리하며 S턴 연결!\"",
+        videoTitle: "초급 S턴 연결 구간 바로보기 09:20 (신택호TV)",
+        videoId: "j5oduJN8pbA",
+        videoStart: 560,
+        videoUrl: "https://www.youtube.com/watch?v=j5oduJN8pbA&t=560s",
+        missions: [
+          "토우사이드 ↔ 백사이드 연속 3회 S턴 연결하기",
+          "앞뒤·한쪽으로 쏠리지 않고 데크 중심 유지하며 제우스 구간 완주하기"
+        ]
+      }
+    ];
+
+    const saved = JSON.parse(localStorage.getItem("sb_progress") || "{}");
+    let currentIndex = 0;
+    let isVideoOpen = false;
+
+    const cardStage = document.getElementById("cardStage");
+    const stepTabs = document.getElementById("stepTabs");
+    const dotsEl = document.getElementById("dots");
+    const prevBtn = document.getElementById("prevBtn");
+    const nextBtn = document.getElementById("nextBtn");
+    const pageCounter = document.getElementById("pageCounter");
+    const progressText = document.getElementById("progressText");
+    const progressBar = document.getElementById("progressBar");
+
+    function getStepStatus(slide) {
+      if (slide.type !== "step") return { total: 0, done: 0, complete: false };
+      let done = 0;
+      slide.missions.forEach((_, mIdx) => {
+        if (saved[`m_${slide.stepIdx}_${mIdx}`]) done++;
+      });
+      return { total: slide.missions.length, done, complete: done === slide.missions.length };
+    }
+
+    function updateProgress() {
+      let total = 0;
+      let checkedCount = 0;
+      slides.forEach((s) => {
+        if (s.type === "step") {
+          s.missions.forEach((_, mIdx) => {
+            total++;
+            if (saved[`m_${s.stepIdx}_${mIdx}`]) checkedCount++;
+          });
+        }
+      });
+      const pct = total ? Math.round((checkedCount / total) * 100) : 0;
+      progressText.textContent = `전체 미션 달성률: ${pct}% (${checkedCount} / ${total})`;
+      progressBar.style.width = `${pct}%`;
+    }
+
+    function renderOverviewCard(slide) {
+      const safetyList = slide.safetyItems.map((item) => `<li>${item}</li>`).join("");
+      return `
+        <section class="card">
+          <span class="badge">${slide.badge}</span>
+          <h2>${slide.title}</h2>
+          <div class="guide-img-wrap">
+            <img class="guide-img" src="${slide.imgSrc}" alt="${slide.imgAlt}" />
+          </div>
+          <p class="guide-caption">${slide.caption}</p>
+
+          <div class="safety-box">
+            <span class="safety-badge">필수 안전 수칙</span>
+            <h3>${slide.safetyTitle}</h3>
+            <ul>${safetyList}</ul>
+          </div>
+        </section>
+      `;
+    }
+
+    function renderStepCard(slide) {
+      const status = getStepStatus(slide);
+      let missionsHtml = '<ul class="mission-list">';
+      slide.missions.forEach((m, mIdx) => {
+        const id = `m_${slide.stepIdx}_${mIdx}`;
+        const isChecked = !!saved[id];
+        missionsHtml += `
+          <li class="${isChecked ? "checked" : ""}" onclick="toggleMissionFromRow(event, '${id}')">
+            <input type="checkbox" id="${id}" ${isChecked ? "checked" : ""} onchange="toggleMission('${id}')">
+            <label for="${id}" class="${isChecked ? "done-text" : ""}">${m}</label>
+          </li>
+        `;
+      });
+      missionsHtml += "</ul>";
+
+      const completeBanner = status.complete
+        ? `<div class="step-complete-banner">🎉 ${slide.step} 미션 모두 완료! 다음 카드로 넘어가 볼까요?</div>`
+        : "";
+
+      const isLocalFile = window.location.protocol === "file:";
+      const originParam = !isLocalFile && window.location.origin ? `&origin=${encodeURIComponent(window.location.origin)}` : "";
+      const embedUrl = `https://www.youtube-nocookie.com/embed/${slide.videoId}?start=${slide.videoStart}&autoplay=1&playsinline=1&rel=0${originParam}`;
+      const videoPlayerHtml = isVideoOpen
+        ? (isLocalFile
+          ? `
+            <div class="video-file-notice">
+              컴퓨터에서 HTML 파일을 직접 열면(<code>file://</code>) 유튜브 보안 정책상 내장 재생이 차단됩니다.<br />
+              <strong>시놀로지 NAS 웹 주소(http/https)</strong>로 올린 뒤 접속하시면 카드 안에서 바로 재생됩니다.<br />
+              <a href="${slide.videoUrl}" target="_blank" rel="noopener noreferrer">▶ 지금은 유튜브에서 바로 보기</a>
+            </div>
+          `
+          : `
+            <div class="video-player-wrap">
+              <iframe
+                src="${embedUrl}"
+                title="${slide.videoTitle}"
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                referrerpolicy="origin"
+                allowfullscreen>
+              </iframe>
+            </div>
+            <div class="video-fallback">
+              <a href="${slide.videoUrl}" target="_blank" rel="noopener noreferrer">영상이 재생되지 않으면 유튜브 앱/새 창으로 열기 ↗</a>
+            </div>
+          `)
+        : "";
+
+      return `
+        <section class="card">
+          <span class="badge">${slide.step}</span>
+          <h2>${slide.title}</h2>
+          <p class="card-desc">${slide.desc}</p>
+          <div class="cue">${slide.cue}</div>
+          <div class="video-box">
+            <div class="video-header">
+              <span class="video-label">🎬 ${slide.videoTitle}</span>
+              <button type="button" class="video-btn ${isVideoOpen ? "open" : ""}" onclick="toggleVideo()">
+                ${isVideoOpen ? "✕ 영상 닫기" : "▶ 예시 영상 보기"}
+              </button>
+            </div>
+            ${videoPlayerHtml}
+          </div>
+          <p class="mission-title">✅ 체크 미션 (${status.done} / ${status.total})</p>
+          ${missionsHtml}
+          ${completeBanner}
+        </section>
+      `;
+    }
+
+    function render() {
+      const slide = slides[currentIndex];
+      pageCounter.textContent = `${currentIndex + 1} / ${slides.length}`;
+
+      stepTabs.innerHTML = slides.map((s, idx) => {
+        const st = getStepStatus(s);
+        const cls = [
+          "step-tab",
+          idx === currentIndex ? "active" : "",
+          st.complete ? "completed" : ""
+        ].filter(Boolean).join(" ");
+        const checkMark = st.complete ? " ✓" : "";
+        return `<button type="button" class="${cls}" onclick="goToSlide(${idx})">${s.tabLabel}${checkMark}</button>`;
+      }).join("");
+
+      cardStage.innerHTML = slide.type === "overview"
+        ? renderOverviewCard(slide)
+        : renderStepCard(slide);
+
+      dotsEl.innerHTML = slides.map((_, idx) =>
+        `<span class="dot ${idx === currentIndex ? "active" : ""}"></span>`
+      ).join("");
+
+      prevBtn.disabled = currentIndex === 0;
+      nextBtn.disabled = currentIndex === slides.length - 1;
+      prevBtn.textContent = currentIndex === 0 ? "← 첫 카드" : `← ${slides[currentIndex - 1].tabLabel}`;
+      nextBtn.textContent = currentIndex === slides.length - 1 ? "마지막 카드" : `${slides[currentIndex + 1].tabLabel} →`;
+
+      updateProgress();
+    }
+
+    window.goToSlide = function(idx) {
+      if (idx < 0 || idx >= slides.length) return;
+      currentIndex = idx;
+      isVideoOpen = false;
+      render();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    };
+
+    window.toggleVideo = function() {
+      isVideoOpen = !isVideoOpen;
+      render();
+    };
+
+    window.toggleMission = function(id) {
+      saved[id] = !saved[id];
+      localStorage.setItem("sb_progress", JSON.stringify(saved));
+      render();
+    };
+
+    window.toggleMissionFromRow = function(event, id) {
+      if (event.target.tagName === "INPUT" || event.target.tagName === "LABEL") return;
+      toggleMission(id);
+    };
+
+    prevBtn.addEventListener("click", () => goToSlide(currentIndex - 1));
+    nextBtn.addEventListener("click", () => goToSlide(currentIndex + 1));
+
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "ArrowLeft") goToSlide(currentIndex - 1);
+      if (e.key === "ArrowRight") goToSlide(currentIndex + 1);
+    });
+
+    let touchStartX = 0;
+    cardStage.addEventListener("touchstart", (e) => {
+      touchStartX = e.changedTouches[0].screenX;
+    }, { passive: true });
+    cardStage.addEventListener("touchend", (e) => {
+      const diff = touchStartX - e.changedTouches[0].screenX;
+      if (Math.abs(diff) > 50) {
+        if (diff > 0) goToSlide(currentIndex + 1);
+        else goToSlide(currentIndex - 1);
+      }
+    }, { passive: true });
+
+    render();
+  </script>
+</body>
+</html>

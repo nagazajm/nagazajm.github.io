@@ -1,0 +1,673 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>하이원 가족 여행 사진 · 영상첩 (구글 드라이브)</title>
+  <style>
+    :root {
+      --primary: #2563eb;
+      --primary-dark: #1d4ed8;
+      --bg: #f1f5f9;
+      --card: #ffffff;
+      --text: #0f172a;
+      --muted: #64748b;
+      --border: #e2e8f0;
+      --success: #10b981;
+      --danger: #ef4444;
+    }
+    * { box-sizing: border-box; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      margin: 0;
+      padding: 16px 16px 48px;
+      line-height: 1.55;
+    }
+    .container {
+      max-width: 640px;
+      margin: 0 auto;
+    }
+    .top-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 12px;
+    }
+    .back-link {
+      text-decoration: none;
+      color: var(--primary);
+      font-weight: 700;
+      font-size: 0.9rem;
+    }
+
+    header {
+      background: linear-gradient(135deg, #2563eb, #0284c7);
+      color: #ffffff;
+      padding: 20px;
+      border-radius: 18px;
+      margin-bottom: 16px;
+      box-shadow: 0 8px 20px rgba(37, 99, 235, 0.22);
+    }
+    header h1 { margin: 0 0 4px; font-size: 1.35rem; }
+    header p { margin: 0; font-size: 0.88rem; opacity: 0.92; }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 18px;
+      margin-bottom: 14px;
+      box-shadow: 0 3px 10px rgba(15, 23, 42, 0.05);
+    }
+    .card h2 {
+      margin: 0 0 12px;
+      font-size: 1.05rem;
+    }
+
+    .field {
+      margin-bottom: 12px;
+    }
+    .field label {
+      display: block;
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--muted);
+      margin-bottom: 5px;
+    }
+    .input {
+      width: 100%;
+      border: 1px solid #cbd5e1;
+      border-radius: 10px;
+      padding: 10px 12px;
+      font-size: 0.92rem;
+      font-family: inherit;
+      background: #ffffff;
+    }
+    .input:focus {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.14);
+    }
+
+    .chip-row {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+      margin-bottom: 8px;
+    }
+    .chip {
+      border: 1px solid var(--border);
+      background: #f8fafc;
+      color: var(--text);
+      border-radius: 999px;
+      padding: 6px 12px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .chip.active {
+      background: var(--primary);
+      color: #ffffff;
+      border-color: var(--primary);
+    }
+
+    /* 파일 선택 영역 */
+    .drop-zone {
+      display: block;
+      border: 2px dashed #93c5fd;
+      background: #eff6ff;
+      border-radius: 14px;
+      padding: 22px 16px;
+      text-align: center;
+      cursor: pointer;
+      transition: background 0.15s ease, border-color 0.15s ease;
+    }
+    .drop-zone:hover {
+      background: #dbeafe;
+      border-color: var(--primary);
+    }
+    .drop-icon { font-size: 2rem; margin-bottom: 6px; }
+    .drop-title { font-weight: 800; font-size: 0.98rem; color: var(--primary-dark); }
+    .drop-sub { font-size: 0.8rem; color: var(--muted); margin-top: 3px; }
+    #fileInput { display: none; }
+
+    .preview-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-top: 12px;
+    }
+    .preview-item {
+      position: relative;
+      border-radius: 10px;
+      overflow: hidden;
+      aspect-ratio: 1 / 1;
+      border: 1px solid var(--border);
+      background: #0f172a;
+    }
+    .preview-item img,
+    .preview-item video {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .media-badge {
+      position: absolute;
+      left: 5px;
+      bottom: 5px;
+      background: rgba(15, 23, 42, 0.78);
+      color: #ffffff;
+      font-size: 0.68rem;
+      font-weight: 700;
+      padding: 2px 6px;
+      border-radius: 6px;
+    }
+    .remove-btn {
+      position: absolute;
+      top: 4px;
+      right: 4px;
+      width: 24px;
+      height: 24px;
+      border-radius: 999px;
+      border: none;
+      background: rgba(15, 23, 42, 0.75);
+      color: #ffffff;
+      font-size: 0.8rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .option-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.84rem;
+      color: var(--muted);
+      margin: 12px 0;
+    }
+
+    .btn {
+      width: 100%;
+      border: none;
+      border-radius: 12px;
+      padding: 13px 16px;
+      font-size: 0.96rem;
+      font-weight: 800;
+      cursor: pointer;
+      transition: opacity 0.15s ease, transform 0.12s ease;
+    }
+    .btn:active:not(:disabled) { transform: scale(0.985); }
+    .btn:disabled { opacity: 0.5; cursor: not-allowed; }
+    .btn-primary {
+      background: var(--primary);
+      color: #ffffff;
+    }
+
+    .status-box {
+      margin-top: 12px;
+      padding: 10px 12px;
+      border-radius: 10px;
+      font-size: 0.86rem;
+      font-weight: 600;
+      display: none;
+    }
+    .status-box.info { display: block; background: #eff6ff; color: #1d4ed8; }
+    .status-box.ok { display: block; background: #ecfdf5; color: #047857; }
+    .status-box.err { display: block; background: #fef2f2; color: #b91c1c; }
+
+    .progress-track {
+      width: 100%;
+      height: 7px;
+      background: #e2e8f0;
+      border-radius: 999px;
+      overflow: hidden;
+      margin-top: 8px;
+      display: none;
+    }
+    .progress-track.show { display: block; }
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: var(--success);
+      transition: width 0.2s ease;
+    }
+
+    /* 앨범 갤러리 */
+    .gallery-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 12px;
+      flex-wrap: wrap;
+    }
+    .gallery-actions {
+      display: flex;
+      gap: 6px;
+    }
+    .small-btn {
+      border: 1px solid var(--border);
+      background: #f8fafc;
+      color: var(--text);
+      border-radius: 8px;
+      padding: 6px 10px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-decoration: none;
+      cursor: pointer;
+    }
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+    }
+    @media (min-width: 520px) {
+      .gallery-grid { grid-template-columns: repeat(3, 1fr); }
+    }
+    .album-item {
+      position: relative;
+      display: block;
+      text-decoration: none;
+      color: inherit;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      overflow: hidden;
+      background: #ffffff;
+    }
+    .album-thumb-wrap {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 1 / 1;
+      background: #e2e8f0;
+    }
+    .album-thumb-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .video-pill {
+      position: absolute;
+      right: 6px;
+      top: 6px;
+      background: rgba(15, 23, 42, 0.78);
+      color: #ffffff;
+      font-size: 0.7rem;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: 999px;
+    }
+    .album-meta {
+      padding: 6px 8px;
+      font-size: 0.74rem;
+      color: var(--muted);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .empty-msg {
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.86rem;
+      padding: 20px 10px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="top-bar">
+      <a class="back-link" href="./index.html">← 메인 선택 화면으로</a>
+    </div>
+
+    <header>
+      <h1>📸 하이원 가족 여행 사진 · 영상첩</h1>
+      <p>폰에서 찍은 사진과 짧은 동영상을 구글 드라이브 폴더로 바로 올릴 수 있어요</p>
+    </header>
+
+    <!-- 업로드 카드 -->
+    <section class="card">
+      <h2>1. 사진 · 짧은 동영상 올리기</h2>
+
+      <div class="field">
+        <label>올리는 사람</label>
+        <div class="chip-row" id="uploaderChips">
+          <button type="button" class="chip active" data-name="아빠">아빠</button>
+          <button type="button" class="chip" data-name="엄마">엄마</button>
+          <button type="button" class="chip" data-name="아들">아들</button>
+          <button type="button" class="chip" data-name="딸">딸</button>
+          <button type="button" class="chip" data-name="게스트">게스트</button>
+        </div>
+        <input id="uploaderInput" class="input" type="text" value="아빠" placeholder="이름 입력" />
+      </div>
+
+      <div class="field">
+        <label for="pinInput">비밀번호</label>
+        <input id="pinInput" class="input" type="password" inputmode="numeric" placeholder="공유받은 비밀번호 4자리 입력" />
+      </div>
+
+      <div class="field">
+        <label for="memoInput">짧은 메모 (선택)</label>
+        <input id="memoInput" class="input" type="text" placeholder="예: 제우스 슬로프 첫 성공!" />
+      </div>
+
+      <label class="drop-zone" for="fileInput">
+        <div class="drop-icon">🖼️🎬</div>
+        <div class="drop-title">여기를 눌러 사진 또는 짧은 동영상 선택</div>
+        <div class="drop-sub">사진 여러 장 OK · 동영상은 25MB 이하 (약 15~30초) 지원</div>
+      </label>
+      <input id="fileInput" type="file" accept="image/*,video/*" multiple />
+
+      <div class="preview-grid" id="previewGrid"></div>
+
+      <label class="option-row">
+        <input type="checkbox" id="compressCheck" checked />
+        <span>사진 고속 업로드 최적화 (고화질 1920px 자동 리사이즈 권장)</span>
+      </label>
+
+      <button type="button" class="btn btn-primary" id="uploadBtn" disabled>구글 드라이브로 올리기</button>
+
+      <div class="progress-track" id="progressTrack">
+        <div class="progress-fill" id="progressFill"></div>
+      </div>
+      <div class="status-box" id="statusBox"></div>
+    </section>
+
+    <!-- 올라온 앨범 갤러리 -->
+    <section class="card">
+      <div class="gallery-header">
+        <h2 style="margin:0;">2. 올라온 사진 · 동영상</h2>
+        <div class="gallery-actions">
+          <button type="button" class="small-btn" id="refreshBtn">🔄 새로고침</button>
+          <a class="small-btn" id="openFolderBtn" href="#" target="_blank" rel="noopener noreferrer" style="display:none;">📁 드라이브 열기</a>
+        </div>
+      </div>
+      <div id="galleryContainer">
+        <div class="empty-msg">비밀번호를 입력하면 올라온 사진과 동영상이 보입니다.</div>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbwBVqVbkurgizuayfAk1WCh2LA1r2El3u05jAr3kXHUiFOy90L9U-gDjf7cQSk0tY3d/exec";
+    const MAX_VIDEO_BYTES = 25 * 1024 * 1024; // 25MB
+
+    let selectedFiles = [];
+
+    const uploaderInput = document.getElementById("uploaderInput");
+    const pinInput = document.getElementById("pinInput");
+    const memoInput = document.getElementById("memoInput");
+    const fileInput = document.getElementById("fileInput");
+    const previewGrid = document.getElementById("previewGrid");
+    const compressCheck = document.getElementById("compressCheck");
+    const uploadBtn = document.getElementById("uploadBtn");
+    const progressTrack = document.getElementById("progressTrack");
+    const progressFill = document.getElementById("progressFill");
+    const statusBox = document.getElementById("statusBox");
+    const refreshBtn = document.getElementById("refreshBtn");
+    const openFolderBtn = document.getElementById("openFolderBtn");
+    const galleryContainer = document.getElementById("galleryContainer");
+
+    function showStatus(msg, type) {
+      statusBox.textContent = msg;
+      statusBox.className = `status-box ${type}`;
+    }
+
+    function formatMB(bytes) {
+      return (bytes / (1024 * 1024)).toFixed(1) + "MB";
+    }
+
+    // 초기값 복원
+    const savedPin = localStorage.getItem("high1_family_pin");
+    if (savedPin) pinInput.value = savedPin;
+    const savedUploader = localStorage.getItem("high1_uploader");
+    if (savedUploader) {
+      uploaderInput.value = savedUploader;
+      document.querySelectorAll("#uploaderChips .chip").forEach((c) => {
+        c.classList.toggle("active", c.dataset.name === savedUploader);
+      });
+    }
+
+    document.querySelectorAll("#uploaderChips .chip").forEach((chip) => {
+      chip.addEventListener("click", () => {
+        document.querySelectorAll("#uploaderChips .chip").forEach((c) => c.classList.remove("active"));
+        chip.classList.add("active");
+        uploaderInput.value = chip.dataset.name;
+        localStorage.setItem("high1_uploader", chip.dataset.name);
+      });
+    });
+
+    uploaderInput.addEventListener("input", () => {
+      localStorage.setItem("high1_uploader", uploaderInput.value.trim());
+    });
+
+    pinInput.addEventListener("input", () => {
+      const val = pinInput.value.trim();
+      localStorage.setItem("high1_family_pin", val);
+      if (val.length === 4) {
+        loadGallery();
+      }
+    });
+
+    fileInput.addEventListener("change", (e) => {
+      const incoming = Array.from(e.target.files || []);
+      const rejected = [];
+
+      incoming.forEach((f) => {
+        const isVideo = (f.type || "").startsWith("video/");
+        if (isVideo && f.size > MAX_VIDEO_BYTES) {
+          rejected.push(`${f.name} (${formatMB(f.size)})`);
+        } else {
+          selectedFiles.push(f);
+        }
+      });
+
+      if (rejected.length) {
+        showStatus(`동영상은 25MB 이하(짧은 영상)만 올릴 수 있어요. 제외됨: ${rejected.join(", ")}`, "err");
+      }
+
+      fileInput.value = "";
+      renderPreviews();
+    });
+
+    function renderPreviews() {
+      previewGrid.innerHTML = "";
+      selectedFiles.forEach((file, idx) => {
+        const div = document.createElement("div");
+        div.className = "preview-item";
+        const isVideo = (file.type || "").startsWith("video/");
+
+        if (isVideo) {
+          const vid = document.createElement("video");
+          vid.src = URL.createObjectURL(file);
+          vid.muted = true;
+          vid.playsInline = true;
+          vid.preload = "metadata";
+          div.appendChild(vid);
+
+          const badge = document.createElement("span");
+          badge.className = "media-badge";
+          badge.textContent = `🎬 ${formatMB(file.size)}`;
+          div.appendChild(badge);
+        } else {
+          const img = document.createElement("img");
+          img.src = URL.createObjectURL(file);
+          div.appendChild(img);
+        }
+
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "remove-btn";
+        btn.textContent = "✕";
+        btn.onclick = () => {
+          selectedFiles.splice(idx, 1);
+          renderPreviews();
+        };
+        div.appendChild(btn);
+        previewGrid.appendChild(div);
+      });
+
+      uploadBtn.disabled = selectedFiles.length === 0;
+      uploadBtn.textContent = selectedFiles.length
+        ? `선택한 파일 ${selectedFiles.length}개 구글 드라이브로 올리기`
+        : "구글 드라이브로 올리기";
+    }
+
+    function fileToPayload(file, compressImage) {
+      return new Promise((resolve, reject) => {
+        const isVideo = (file.type || "").startsWith("video/");
+        if (isVideo || !compressImage) {
+          const reader = new FileReader();
+          reader.onload = () => {
+            const base64 = String(reader.result).split(",")[1];
+            resolve({
+              base64,
+              mimeType: file.type || (isVideo ? "video/mp4" : "image/jpeg"),
+              fileName: file.name
+            });
+          };
+          reader.onerror = reject;
+          reader.readAsDataURL(file);
+          return;
+        }
+
+        const reader = new FileReader();
+        reader.onload = () => {
+          const img = new Image();
+          img.onload = () => {
+            const maxDim = 1920;
+            let w = img.width;
+            let h = img.height;
+            if (w > maxDim || h > maxDim) {
+              if (w >= h) {
+                h = Math.round((h * maxDim) / w);
+                w = maxDim;
+              } else {
+                w = Math.round((w * maxDim) / h);
+                h = maxDim;
+              }
+            }
+            const canvas = document.createElement("canvas");
+            canvas.width = w;
+            canvas.height = h;
+            const ctx = canvas.getContext("2d");
+            ctx.drawImage(img, 0, 0, w, h);
+            const dataUrl = canvas.toDataURL("image/jpeg", 0.86);
+            const base64 = dataUrl.split(",")[1];
+            const jpgName = file.name.replace(/\.[^.]+$/, "") + ".jpg";
+            resolve({ base64, mimeType: "image/jpeg", fileName: jpgName });
+          };
+          img.onerror = () => {
+            const base64 = String(reader.result).split(",")[1];
+            resolve({ base64, mimeType: file.type || "image/jpeg", fileName: file.name });
+          };
+          img.src = reader.result;
+        };
+        reader.onerror = reject;
+        reader.readAsDataURL(file);
+      });
+    }
+
+    uploadBtn.addEventListener("click", async () => {
+      const pin = pinInput.value.trim();
+      const uploader = uploaderInput.value.trim() || "가족";
+      const memo = memoInput.value.trim();
+
+      if (!pin) {
+        showStatus("비밀번호 4자리를 입력해 주세요.", "err");
+        return;
+      }
+
+      uploadBtn.disabled = true;
+      progressTrack.classList.add("show");
+      progressFill.style.width = "0%";
+
+      let successCount = 0;
+      const total = selectedFiles.length;
+
+      try {
+        for (let i = 0; i < total; i++) {
+          const file = selectedFiles[i];
+          const label = (file.type || "").startsWith("video/") ? "동영상" : "사진";
+          showStatus(`${label} 올리는 중... (${i + 1} / ${total})`, "info");
+          const payload = await fileToPayload(file, compressCheck.checked);
+          const res = await fetch(SCRIPT_URL, {
+            method: "POST",
+            headers: { "Content-Type": "text/plain;charset=utf-8" },
+            body: JSON.stringify({
+              pin,
+              uploader,
+              memo,
+              fileName: payload.fileName,
+              mimeType: payload.mimeType,
+              base64: payload.base64
+            })
+          });
+          const data = await res.json();
+          if (!data.ok) {
+            throw new Error(data.error || "업로드 실패");
+          }
+          successCount++;
+          progressFill.style.width = `${Math.round((successCount / total) * 100)}%`;
+        }
+
+        selectedFiles = [];
+        memoInput.value = "";
+        renderPreviews();
+        showStatus(`🎉 총 ${successCount}개의 파일이 구글 드라이브에 저장되었습니다!`, "ok");
+        loadGallery();
+      } catch (err) {
+        showStatus(`업로드 오류: ${err.message}`, "err");
+      } finally {
+        uploadBtn.disabled = selectedFiles.length === 0;
+      }
+    });
+
+    async function loadGallery() {
+      const pin = pinInput.value.trim();
+      if (!pin) {
+        galleryContainer.innerHTML = `<div class="empty-msg">비밀번호를 입력하면 올라온 사진과 동영상이 보입니다.</div>`;
+        return;
+      }
+
+      galleryContainer.innerHTML = `<div class="empty-msg">구글 드라이브 앨범 불러오는 중...</div>`;
+      try {
+        const res = await fetch(`${SCRIPT_URL}?pin=${encodeURIComponent(pin)}`);
+        const data = await res.json();
+        if (!data.ok) {
+          galleryContainer.innerHTML = `<div class="empty-msg">${data.error || "앨범을 불러오지 못했습니다."}</div>`;
+          return;
+        }
+        if (data.folderUrl) {
+          openFolderBtn.href = data.folderUrl;
+          openFolderBtn.style.display = "inline-block";
+        }
+        if (!data.photos || !data.photos.length) {
+          galleryContainer.innerHTML = `<div class="empty-msg">아직 올라온 사진·동영상이 없어요. 첫 기록을 올려보세요!</div>`;
+          return;
+        }
+        galleryContainer.innerHTML = `
+          <div class="gallery-grid">
+            ${data.photos.map((p) => `
+              <a class="album-item" href="${p.url}" target="_blank" rel="noopener noreferrer">
+                <div class="album-thumb-wrap">
+                  <img src="${p.thumb}" alt="${p.name}" loading="lazy" />
+                  ${p.isVideo ? '<span class="video-pill">🎬 영상</span>' : ''}
+                </div>
+                <div class="album-meta">${p.createdAt} · ${p.name}</div>
+              </a>
+            `).join("")}
+          </div>
+        `;
+      } catch (err) {
+        galleryContainer.innerHTML = `<div class="empty-msg">앨범 조회 중 오류가 발생했습니다.</div>`;
+      }
+    }
+
+    refreshBtn.addEventListener("click", loadGallery);
+    loadGallery();
+  </script>
+</body>
+</html>

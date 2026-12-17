@@ -1,10 +1,490 @@
 <!doctype html>
 <html lang="ko">
 <head>
-  <meta charset="UTF-8">
-  <title>내 페이지</title>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>2026-2027 우리 가족의 특별한 겨울 여행</title>
+  <style>
+    :root {
+      --bg: #eef4fb;
+      --card: #ffffff;
+      --text: #0f172a;
+      --muted: #64748b;
+      --border: #e2e8f0;
+      --ev-accent: #10b981;
+      --sb-accent: #0284c7;
+      --trip-accent: #f97316;
+    }
+    * { box-sizing: border-box; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+      background: linear-gradient(180deg, #e0f2fe 0%, #f8fafc 42%, #f1f5f9 100%);
+      color: var(--text);
+      margin: 0;
+      min-height: 100vh;
+      padding: 20px 16px 96px;
+    }
+    .wrap {
+      width: 100%;
+      max-width: 540px;
+      margin: 0 auto;
+    }
+
+    /* 히어로 배너 */
+    .hero {
+      position: relative;
+      border-radius: 22px;
+      overflow: hidden;
+      margin-bottom: 20px;
+      box-shadow: 0 12px 28px rgba(15, 23, 42, 0.16);
+      background: #0f172a;
+      min-height: 196px;
+      display: flex;
+      align-items: flex-end;
+    }
+    .hero-img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      opacity: 0.92;
+    }
+    .hero-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(15, 23, 42, 0.12) 0%, rgba(15, 23, 42, 0.78) 100%);
+    }
+    .hero-content {
+      position: relative;
+      z-index: 1;
+      width: 100%;
+      padding: 20px 20px 18px;
+      color: #ffffff;
+    }
+    .hero-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 8px;
+      flex-wrap: wrap;
+    }
+    .trip-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      background: rgba(255, 255, 255, 0.2);
+      backdrop-filter: blur(8px);
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      padding: 4px 11px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 700;
+    }
+    .dday-pill {
+      background: #f97316;
+      color: #ffffff;
+      padding: 4px 11px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 800;
+      box-shadow: 0 2px 8px rgba(249, 115, 22, 0.45);
+    }
+    .hero h1 {
+      margin: 0 0 4px;
+      font-size: 1.48rem;
+      letter-spacing: -0.02em;
+      text-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+    }
+    .hero p {
+      margin: 0;
+      font-size: 0.88rem;
+      color: rgba(255, 255, 255, 0.9);
+    }
+
+    .section-label {
+      font-size: 0.8rem;
+      font-weight: 800;
+      color: var(--muted);
+      letter-spacing: 0.04em;
+      margin: 0 0 10px 4px;
+    }
+
+    /* 메뉴 카드 그리드 */
+    .menu-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      grid-auto-rows: 1fr;
+      gap: 14px;
+    }
+    .menu-card {
+      display: flex;
+      align-items: center;
+      min-height: 96px;
+      background: var(--card);
+      border: 1px solid rgba(226, 232, 240, 0.95);
+      border-radius: 20px;
+      padding: 16px;
+      text-decoration: none;
+      color: inherit;
+      box-shadow: 0 6px 18px rgba(15, 23, 42, 0.06);
+      transition: transform 0.16s ease, box-shadow 0.16s ease, border-color 0.16s ease;
+    }
+    .menu-card:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 24px rgba(15, 23, 42, 0.1);
+    }
+    .menu-card:active {
+      transform: scale(0.985);
+    }
+    .card-row {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+    .icon-box {
+      width: 54px;
+      height: 54px;
+      border-radius: 15px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.65rem;
+      flex-shrink: 0;
+    }
+    .ev .icon-box { background: #d1fae5; }
+    .sb .icon-box { background: #e0f2fe; }
+    .trip .icon-box { background: #ffedd5; }
+    .photo .icon-box { background: #ede9fe; }
+    .board .icon-box { background: #fce7f3; }
+
+    .info {
+      flex: 1;
+      min-width: 0;
+    }
+    .title-line {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      flex-wrap: wrap;
+      margin-bottom: 4px;
+    }
+    .info h2 {
+      margin: 0;
+      font-size: 1.08rem;
+      letter-spacing: -0.01em;
+    }
+    .tag {
+      font-size: 0.72rem;
+      font-weight: 800;
+      padding: 2px 8px;
+      border-radius: 999px;
+    }
+    .tag-ev { background: #ecfdf5; color: #047857; }
+    .tag-sb { background: #e0f2fe; color: #0369a1; }
+    .tag-trip { background: #fff7ed; color: #c2410c; }
+    .tag-photo { background: #f5f3ff; color: #6d28d9; }
+    .tag-board { background: #fdf2f8; color: #be185d; }
+
+    .info p {
+      margin: 0;
+      font-size: 0.85rem;
+      color: var(--muted);
+      line-height: 1.42;
+    }
+    .arrow {
+      font-size: 1.3rem;
+      color: #94a3b8;
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+
+    /* 카드 하단 비주얼 미리보기 스트립 */
+    .preview-strip {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+      margin-top: 12px;
+      padding-top: 12px;
+      border-top: 1px solid #f1f5f9;
+    }
+    .preview-thumb {
+      position: relative;
+      border-radius: 11px;
+      overflow: hidden;
+      aspect-ratio: 16 / 9;
+      background: #e2e8f0;
+    }
+    .preview-thumb img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .preview-thumb span {
+      position: absolute;
+      left: 6px;
+      bottom: 6px;
+      background: rgba(15, 23, 42, 0.72);
+      color: #ffffff;
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 999px;
+      backdrop-filter: blur(4px);
+    }
+
+    .sb-thumb-row {
+      margin-top: 12px;
+      padding-top: 12px;
+      border-top: 1px solid #f1f5f9;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .sb-mini-img {
+      width: 96px;
+      height: 54px;
+      object-fit: cover;
+      border-radius: 9px;
+      border: 1px solid var(--border);
+      flex-shrink: 0;
+    }
+    .sb-meta {
+      flex: 1;
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+    .sb-progress-bar {
+      width: 100%;
+      height: 6px;
+      background: #e2e8f0;
+      border-radius: 999px;
+      overflow: hidden;
+      margin-top: 5px;
+    }
+    .sb-progress-fill {
+      height: 100%;
+      background: #0284c7;
+      width: 0%;
+      border-radius: 999px;
+      transition: width 0.25s ease;
+    }
+
+    footer {
+      text-align: center;
+      margin-top: 24px;
+      font-size: 0.78rem;
+      color: #94a3b8;
+    }
+
+    /* 우측 하단 플로팅 정사각형 메뉴 도크 */
+    .floating-dock {
+      position: fixed;
+      right: 16px;
+      bottom: 20px;
+      z-index: 50;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .floating-box {
+      position: relative;
+      width: 72px;
+      height: 72px;
+      border-radius: 16px;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(8px);
+      box-shadow: 0 8px 22px rgba(15, 23, 42, 0.16);
+      text-decoration: none;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 3px;
+      text-align: center;
+      transition: transform 0.16s ease, box-shadow 0.16s ease, border-color 0.16s ease;
+    }
+    .floating-box:active {
+      transform: scale(0.96);
+    }
+    .floating-dot {
+      position: absolute;
+      top: 7px;
+      right: 7px;
+      width: 7px;
+      height: 7px;
+      border-radius: 999px;
+    }
+    .floating-icon {
+      font-size: 1.35rem;
+      line-height: 1;
+    }
+    .floating-label {
+      font-size: 0.68rem;
+      font-weight: 800;
+      line-height: 1.18;
+      letter-spacing: -0.02em;
+    }
+
+    /* 하이원 슬로프 실시간 웹캠 버튼 */
+    .floating-cam {
+      border: 1.5px solid #bae6fd;
+      color: #0369a1;
+    }
+    .floating-cam:hover {
+      transform: translateY(-2px);
+      border-color: #0284c7;
+      box-shadow: 0 12px 26px rgba(2, 132, 199, 0.24);
+    }
+    .floating-cam .floating-dot {
+      background: #ef4444;
+      box-shadow: 0 0 0 2px #fee2e2;
+    }
+
+    /* 104동 지상주차장 충전 현황 버튼 */
+    .floating-ev {
+      border: 1.5px solid #a7f3d0;
+      color: #065f46;
+    }
+    .floating-ev:hover {
+      transform: translateY(-2px);
+      border-color: #10b981;
+      box-shadow: 0 12px 26px rgba(16, 185, 129, 0.24);
+    }
+    .floating-ev .floating-dot {
+      background: #10b981;
+      box-shadow: 0 0 0 2px #d1fae5;
+    }
+  </style>
 </head>
 <body>
-  <h1>안녕하세요! GitHub Pages 연결 성공</h1>
+  <div class="wrap">
+    <header class="hero">
+      <img class="hero-img" src="./images/high1-hero.jpg" alt="하이원 리조트 설경 겨울 풍경" />
+      <div class="hero-overlay"></div>
+      <div class="hero-content">
+        <div class="hero-top">
+          <span class="trip-pill">❄️ 2026.12.27(일) ~ 12.29(화)</span>
+          <span class="dday-pill" id="ddayBadge">하이원 가족 여행</span>
+        </div>
+        <h1>2026-2027 우리 가족의 특별한 겨울 여행</h1>
+        <p>스노우보드 강습·고한 맛집·사진첩·가족 게시판까지 한곳에서</p>
+      </div>
+    </header>
+
+    <p class="section-label">바로가기 메뉴</p>
+
+    <main class="menu-grid">
+      <!-- 1. 하이원 여행 정보 -->
+      <a class="menu-card trip" href="./high1-guide.html">
+        <div class="card-row">
+          <div class="icon-box">🏔️</div>
+          <div class="info">
+            <div class="title-line">
+              <h2>하이원 여행 정보</h2>
+              <span class="tag tag-trip">NEW</span>
+            </div>
+            <p>고한 연탄구이·한우·곤드레밥, 전망 카페, 스노우월드·만항재·워터월드 지도/영상 모음</p>
+          </div>
+          <span class="arrow">›</span>
+        </div>
+      </a>
+
+      <!-- 2. 스노우보드 4단계 학습 가이드 -->
+      <a class="menu-card sb" href="./snowboard.html">
+        <div class="card-row">
+          <div class="icon-box">🏂</div>
+          <div class="info">
+            <div class="title-line">
+              <h2>스노우보드 4단계 학습 가이드</h2>
+              <span class="tag tag-sb">카드형 · 영상</span>
+            </div>
+            <p>하이원 아테나 3 · 제우스 2~3 백사이드 제어, 초급 S턴 체크리스트 및 예시 영상</p>
+          </div>
+          <span class="arrow">›</span>
+        </div>
+      </a>
+
+      <!-- 3. 하이원 가족 여행 사진 올리기 (구글 드라이브 연동) -->
+      <a class="menu-card photo" href="./photos.html">
+        <div class="card-row">
+          <div class="icon-box">📸</div>
+          <div class="info">
+            <div class="title-line">
+              <h2>하이원 가족 여행 사진 올리기</h2>
+              <span class="tag tag-photo">구글 드라이브</span>
+            </div>
+            <p>폰에서 찍은 여행 사진을 내 구글 드라이브 앨범에 한 번에 모아두기</p>
+          </div>
+          <span class="arrow">›</span>
+        </div>
+      </a>
+
+      <!-- 4. 가족 커뮤니티 게시판 -->
+      <a class="menu-card board" href="./board.html">
+        <div class="card-row">
+          <div class="icon-box">💬</div>
+          <div class="info">
+            <div class="title-line">
+              <h2>가족 커뮤니티 게시판</h2>
+              <span class="tag tag-board">소통 · 공지</span>
+            </div>
+            <p>일정 상의, 준비물 체크, 맛집 추천과 댓글 소통까지 가족 게시판에서</p>
+          </div>
+          <span class="arrow">›</span>
+        </div>
+      </a>
+    </main>
+
+    <footer>2026-2027 우리 가족의 특별한 겨울 여행</footer>
+  </div>
+
+  <!-- 우측 하단 플로팅 메뉴: 하이원 슬로프 웹캠 + 104동 충전 현황 -->
+  <div class="floating-dock" aria-label="실시간 바로가기">
+    <a
+      id="webcamLink"
+      class="floating-box floating-cam"
+      href="./webcam.html"
+      title="하이원 스키장 실시간 슬로프 웹캠"
+      aria-label="하이원 스키장 실시간 슬로프 웹캠"
+    >
+      <span class="floating-dot" aria-hidden="true"></span>
+      <span class="floating-icon">📹</span>
+      <span class="floating-label">슬로프<br />실시간웹캠</span>
+    </a>
+
+    <a
+      id="evLink"
+      class="floating-box floating-ev"
+      href="http://nagazajm.synology.me:8000"
+      title="104동 지상주차장 충전 현황"
+      aria-label="104동 지상주차장 충전 현황"
+    >
+      <span class="floating-dot" aria-hidden="true"></span>
+      <span class="floating-icon">⚡</span>
+      <span class="floating-label">104동<br />충전현황</span>
+    </a>
+  </div>
+
+  <script>
+    // JMNAS ev-charge 대시보드 영구 DDNS 주소
+    const CHARGE_URL = "http://nagazajm.synology.me:8000";
+    document.getElementById("evLink").href = CHARGE_URL;
+
+    // 하이원 여행 D-Day 자동 계산 (2026-12-27 기준)
+    (function updateDday() {
+      const target = new Date(2026, 11, 27);
+      const now = new Date();
+      const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+      const diff = Math.round((target - today) / (1000 * 60 * 60 * 24));
+      const badge = document.getElementById("ddayBadge");
+      if (diff > 0) badge.textContent = `출발 D-${diff}`;
+      else if (diff >= -2) badge.textContent = `여행 ${1 - diff}일차! 🏂`;
+      else badge.textContent = "하이원 가족 여행";
+    })();
+  </script>
 </body>
 </html>

@@ -1,0 +1,868 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>가족 커뮤니티 게시판 · 2026-2027 가족 하이원 겨울 여행</title>
+  <style>
+    :root {
+      --primary: #db2777;
+      --primary-dark: #be185d;
+      --primary-soft: #fdf2f8;
+      --bg: #f1f5f9;
+      --card: #ffffff;
+      --text: #0f172a;
+      --muted: #64748b;
+      --border: #e2e8f0;
+      --danger: #ef4444;
+    }
+    * { box-sizing: border-box; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      margin: 0;
+      padding: 16px 16px 56px;
+      line-height: 1.55;
+    }
+    .container {
+      max-width: 640px;
+      margin: 0 auto;
+    }
+    .top-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 12px;
+    }
+    .back-link {
+      text-decoration: none;
+      color: var(--primary-dark);
+      font-weight: 700;
+      font-size: 0.9rem;
+    }
+
+    header {
+      background: linear-gradient(135deg, #db2777, #ec4899 55%, #f97316);
+      color: #ffffff;
+      padding: 20px;
+      border-radius: 18px;
+      margin-bottom: 16px;
+      box-shadow: 0 8px 20px rgba(219, 39, 119, 0.22);
+    }
+    header h1 { margin: 0 0 4px; font-size: 1.35rem; }
+    header p { margin: 0; font-size: 0.88rem; opacity: 0.94; }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 18px;
+      margin-bottom: 14px;
+      box-shadow: 0 3px 10px rgba(15, 23, 42, 0.05);
+    }
+    .card-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 12px;
+      flex-wrap: wrap;
+    }
+    .card h2 {
+      margin: 0;
+      font-size: 1.04rem;
+    }
+
+    .field {
+      margin-bottom: 12px;
+    }
+    .field label {
+      display: block;
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--muted);
+      margin-bottom: 5px;
+    }
+    .input,
+    .textarea {
+      width: 100%;
+      border: 1px solid #cbd5e1;
+      border-radius: 10px;
+      padding: 10px 12px;
+      font-size: 0.92rem;
+      font-family: inherit;
+      background: #ffffff;
+      color: var(--text);
+    }
+    .textarea {
+      min-height: 92px;
+      resize: vertical;
+      line-height: 1.5;
+    }
+    .input:focus,
+    .textarea:focus {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(219, 39, 119, 0.14);
+    }
+
+    .two-col {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+    @media (max-width: 460px) {
+      .two-col { grid-template-columns: 1fr; }
+    }
+
+    .chip-row {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+      margin-bottom: 8px;
+    }
+    .chip {
+      border: 1px solid var(--border);
+      background: #f8fafc;
+      color: var(--text);
+      border-radius: 999px;
+      padding: 6px 12px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .chip.active {
+      background: var(--primary);
+      color: #ffffff;
+      border-color: var(--primary);
+    }
+
+    .option-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.84rem;
+      color: var(--muted);
+      margin: 4px 0 12px;
+      cursor: pointer;
+    }
+
+    .btn {
+      width: 100%;
+      border: none;
+      border-radius: 12px;
+      padding: 12px 16px;
+      font-size: 0.94rem;
+      font-weight: 800;
+      cursor: pointer;
+      transition: opacity 0.15s ease, transform 0.12s ease;
+    }
+    .btn:active:not(:disabled) { transform: scale(0.985); }
+    .btn:disabled { opacity: 0.55; cursor: not-allowed; }
+    .btn-primary {
+      background: var(--primary);
+      color: #ffffff;
+    }
+
+    .small-btn {
+      border: 1px solid var(--border);
+      background: #f8fafc;
+      color: var(--text);
+      border-radius: 8px;
+      padding: 6px 10px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .small-btn:hover {
+      background: #f1f5f9;
+    }
+
+    .status-box {
+      margin-top: 10px;
+      padding: 10px 12px;
+      border-radius: 10px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      display: none;
+    }
+    .status-box.info { display: block; background: #eff6ff; color: #1d4ed8; }
+    .status-box.ok { display: block; background: #ecfdf5; color: #047857; }
+    .status-box.err { display: block; background: #fef2f2; color: #b91c1c; }
+
+    /* 필터 탭 */
+    .filter-row {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+      margin-bottom: 14px;
+    }
+
+    /* 게시글 목록 */
+    .post-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .post-item {
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px 15px;
+      background: #ffffff;
+    }
+    .post-item.pinned {
+      border-color: #f9a8d4;
+      background: #fffafc;
+    }
+    .post-meta-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 6px;
+      flex-wrap: wrap;
+    }
+    .post-badges {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+    .badge {
+      font-size: 0.72rem;
+      font-weight: 800;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: #f1f5f9;
+      color: #334155;
+    }
+    .badge-pin { background: #fce7f3; color: #be185d; }
+    .badge-공지 { background: #fee2e2; color: #b91c1c; }
+    .badge-일정 { background: #dbeafe; color: #1d4ed8; }
+    .badge-맛집 { background: #ffedd5; color: #c2410c; }
+    .badge-준비물 { background: #dcfce7; color: #15803d; }
+    .badge-자유 { background: #ede9fe; color: #6d28d9; }
+
+    .post-author-time {
+      font-size: 0.76rem;
+      color: var(--muted);
+    }
+    .post-title {
+      margin: 0 0 6px;
+      font-size: 1rem;
+      font-weight: 800;
+      color: var(--text);
+    }
+    .post-content {
+      margin: 0 0 12px;
+      font-size: 0.9rem;
+      color: #334155;
+      white-space: pre-wrap;
+      word-break: break-word;
+    }
+    .post-actions {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding-top: 10px;
+      border-top: 1px solid #f1f5f9;
+      flex-wrap: wrap;
+    }
+    .action-group {
+      display: flex;
+      gap: 8px;
+    }
+    .action-btn {
+      border: 1px solid var(--border);
+      background: #f8fafc;
+      color: #334155;
+      border-radius: 999px;
+      padding: 5px 11px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .action-btn:hover {
+      background: #f1f5f9;
+    }
+    .action-btn.delete-btn {
+      color: #b91c1c;
+      background: #fff5f5;
+      border-color: #fecaca;
+    }
+
+    /* 댓글 영역 */
+    .comments-box {
+      margin-top: 10px;
+      padding-top: 10px;
+      border-top: 1px dashed #e2e8f0;
+    }
+    .comment-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+    .comment-item {
+      background: #f8fafc;
+      border-radius: 10px;
+      padding: 8px 11px;
+      font-size: 0.84rem;
+    }
+    .comment-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 2px;
+    }
+    .comment-author {
+      font-weight: 800;
+      color: var(--text);
+      font-size: 0.8rem;
+    }
+    .comment-time {
+      font-size: 0.72rem;
+      color: var(--muted);
+    }
+    .comment-del {
+      border: none;
+      background: transparent;
+      color: #94a3b8;
+      font-size: 0.75rem;
+      cursor: pointer;
+      padding: 0 2px;
+    }
+    .comment-del:hover { color: var(--danger); }
+    .comment-text {
+      color: #334155;
+      white-space: pre-wrap;
+      word-break: break-word;
+    }
+    .comment-form {
+      display: flex;
+      gap: 6px;
+    }
+    .comment-form input {
+      flex: 1;
+      border: 1px solid #cbd5e1;
+      border-radius: 10px;
+      padding: 8px 10px;
+      font-size: 0.84rem;
+      font-family: inherit;
+    }
+    .comment-form button {
+      border: none;
+      border-radius: 10px;
+      background: var(--primary);
+      color: #ffffff;
+      padding: 8px 13px;
+      font-size: 0.82rem;
+      font-weight: 800;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+    .comment-form button:disabled { opacity: 0.55; }
+
+    .empty-msg {
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.86rem;
+      padding: 24px 10px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="top-bar">
+      <a class="back-link" href="./index.html">← 메인 선택 화면으로</a>
+    </div>
+
+    <header>
+      <h1>💬 가족 커뮤니티 게시판</h1>
+      <p>일정 상의, 준비물 공유, 맛집 추천, 여행 소감까지 가족끼리 자유롭게 이야기해요</p>
+    </header>
+
+    <!-- 작성자 & 비밀번호 설정 -->
+    <section class="card">
+      <div class="card-head">
+        <h2>1. 가족 확인</h2>
+      </div>
+      <div class="field">
+        <label>작성자</label>
+        <div class="chip-row" id="authorChips">
+          <button type="button" class="chip active" data-name="아빠">아빠</button>
+          <button type="button" class="chip" data-name="엄마">엄마</button>
+          <button type="button" class="chip" data-name="아들">아들</button>
+          <button type="button" class="chip" data-name="딸">딸</button>
+          <button type="button" class="chip" data-name="게스트">게스트</button>
+        </div>
+        <div class="two-col">
+          <input id="authorInput" class="input" type="text" value="아빠" placeholder="이름 입력" />
+          <input id="pinInput" class="input" type="password" inputmode="numeric" placeholder="가족 비밀번호 4자리" />
+        </div>
+      </div>
+    </section>
+
+    <!-- 새 글 작성 -->
+    <section class="card">
+      <div class="card-head">
+        <h2>2. 새 글 쓰기</h2>
+      </div>
+
+      <div class="field">
+        <label>말머리</label>
+        <div class="chip-row" id="categoryChips">
+          <button type="button" class="chip active" data-cat="자유">자유</button>
+          <button type="button" class="chip" data-cat="공지">공지</button>
+          <button type="button" class="chip" data-cat="일정">일정</button>
+          <button type="button" class="chip" data-cat="맛집">맛집</button>
+          <button type="button" class="chip" data-cat="준비물">준비물</button>
+        </div>
+      </div>
+
+      <div class="field">
+        <label for="titleInput">제목</label>
+        <input id="titleInput" class="input" type="text" maxlength="120" placeholder="예: 첫날 저녁은 고한 연탄구이 어때요?" />
+      </div>
+
+      <div class="field">
+        <label for="contentInput">내용</label>
+        <textarea id="contentInput" class="textarea" maxlength="3000" placeholder="가족들과 나누고 싶은 내용을 자유롭게 적어 주세요."></textarea>
+      </div>
+
+      <label class="option-row">
+        <input type="checkbox" id="pinnedCheck" />
+        <span>📌 상단 공지로 고정하기</span>
+      </label>
+
+      <button type="button" class="btn btn-primary" id="submitPostBtn">게시글 등록하기</button>
+      <div class="status-box" id="statusBox"></div>
+    </section>
+
+    <!-- 게시글 목록 -->
+    <section class="card">
+      <div class="card-head">
+        <h2>3. 가족 게시글 <span id="postCount" style="color:var(--muted);font-weight:700;font-size:0.88rem;"></span></h2>
+        <button type="button" class="small-btn" id="refreshBtn">🔄 새로고침</button>
+      </div>
+
+      <div class="filter-row" id="filterChips">
+        <button type="button" class="chip active" data-filter="전체">전체</button>
+        <button type="button" class="chip" data-filter="공지">공지</button>
+        <button type="button" class="chip" data-filter="일정">일정</button>
+        <button type="button" class="chip" data-filter="맛집">맛집</button>
+        <button type="button" class="chip" data-filter="준비물">준비물</button>
+        <button type="button" class="chip" data-filter="자유">자유</button>
+      </div>
+
+      <div id="postList" class="post-list">
+        <div class="empty-msg">비밀번호 4자리를 입력하면 가족 게시글이 보입니다.</div>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbwBVqVbkurgizuayfAk1WCh2LA1r2El3u05jAr3kXHUiFOy90L9U-gDjf7cQSk0tY3d/exec";
+
+    let allPosts = [];
+    let selectedCategory = "자유";
+    let activeFilter = "전체";
+    const openComments = new Set();
+
+    const authorInput = document.getElementById("authorInput");
+    const pinInput = document.getElementById("pinInput");
+    const titleInput = document.getElementById("titleInput");
+    const contentInput = document.getElementById("contentInput");
+    const pinnedCheck = document.getElementById("pinnedCheck");
+    const submitPostBtn = document.getElementById("submitPostBtn");
+    const statusBox = document.getElementById("statusBox");
+    const refreshBtn = document.getElementById("refreshBtn");
+    const postList = document.getElementById("postList");
+    const postCount = document.getElementById("postCount");
+
+    function showStatus(msg, type) {
+      statusBox.textContent = msg;
+      statusBox.className = `status-box ${type}`;
+    }
+
+    function clearStatus() {
+      statusBox.className = "status-box";
+      statusBox.textContent = "";
+    }
+
+    // 사진 페이지와 동일한 localStorage 키 공유
+    const savedPin = localStorage.getItem("high1_family_pin");
+    if (savedPin) pinInput.value = savedPin;
+
+    const savedAuthor = localStorage.getItem("high1_uploader");
+    if (savedAuthor) {
+      authorInput.value = savedAuthor;
+      document.querySelectorAll("#authorChips .chip").forEach((c) => {
+        c.classList.toggle("active", c.dataset.name === savedAuthor);
+      });
+    }
+
+    document.querySelectorAll("#authorChips .chip").forEach((chip) => {
+      chip.addEventListener("click", () => {
+        document.querySelectorAll("#authorChips .chip").forEach((c) => c.classList.remove("active"));
+        chip.classList.add("active");
+        authorInput.value = chip.dataset.name;
+        localStorage.setItem("high1_uploader", chip.dataset.name);
+      });
+    });
+
+    authorInput.addEventListener("input", () => {
+      localStorage.setItem("high1_uploader", authorInput.value.trim());
+    });
+
+    pinInput.addEventListener("input", () => {
+      const val = pinInput.value.trim();
+      localStorage.setItem("high1_family_pin", val);
+      if (val.length === 4) {
+        loadPosts();
+      }
+    });
+
+    document.querySelectorAll("#categoryChips .chip").forEach((chip) => {
+      chip.addEventListener("click", () => {
+        document.querySelectorAll("#categoryChips .chip").forEach((c) => c.classList.remove("active"));
+        chip.classList.add("active");
+        selectedCategory = chip.dataset.cat;
+      });
+    });
+
+    document.querySelectorAll("#filterChips .chip").forEach((chip) => {
+      chip.addEventListener("click", () => {
+        document.querySelectorAll("#filterChips .chip").forEach((c) => c.classList.remove("active"));
+        chip.classList.add("active");
+        activeFilter = chip.dataset.filter;
+        renderPosts();
+      });
+    });
+
+    async function apiPost(payload) {
+      const res = await fetch(SCRIPT_URL, {
+        method: "POST",
+        headers: { "Content-Type": "text/plain;charset=utf-8" },
+        body: JSON.stringify(payload)
+      });
+      const data = await res.json();
+      if (!data.ok) {
+        throw new Error(data.error || "요청을 처리하지 못했습니다.");
+      }
+      return data;
+    }
+
+    submitPostBtn.addEventListener("click", async () => {
+      const pin = pinInput.value.trim();
+      const author = authorInput.value.trim() || "가족";
+      const title = titleInput.value.trim();
+      const content = contentInput.value.trim();
+
+      if (!pin) {
+        showStatus("비밀번호 4자리를 입력해 주세요.", "err");
+        return;
+      }
+      if (!title) {
+        showStatus("제목을 입력해 주세요.", "err");
+        return;
+      }
+      if (!content) {
+        showStatus("내용을 입력해 주세요.", "err");
+        return;
+      }
+
+      submitPostBtn.disabled = true;
+      showStatus("게시글을 등록하는 중...", "info");
+
+      try {
+        await apiPost({
+          action: "createPost",
+          pin,
+          author,
+          category: selectedCategory,
+          title,
+          content,
+          pinned: pinnedCheck.checked
+        });
+        titleInput.value = "";
+        contentInput.value = "";
+        pinnedCheck.checked = false;
+        showStatus("🎉 게시글이 등록되었습니다!", "ok");
+        await loadPosts();
+      } catch (err) {
+        showStatus(`등록 오류: ${err.message}`, "err");
+      } finally {
+        submitPostBtn.disabled = false;
+      }
+    });
+
+    async function loadPosts() {
+      const pin = pinInput.value.trim();
+      if (!pin) {
+        postCount.textContent = "";
+        postList.innerHTML = `<div class="empty-msg">비밀번호 4자리를 입력하면 가족 게시글이 보입니다.</div>`;
+        return;
+      }
+
+      postList.innerHTML = `<div class="empty-msg">게시글을 불러오는 중...</div>`;
+      try {
+        const res = await fetch(`${SCRIPT_URL}?action=board&pin=${encodeURIComponent(pin)}`);
+        const data = await res.json();
+        if (!data.ok) {
+          postCount.textContent = "";
+          postList.innerHTML = `<div class="empty-msg">${escapeHtml(data.error || "게시글을 불러오지 못했습니다.")}</div>`;
+          return;
+        }
+        if (!data.isBoard) {
+          postCount.textContent = "";
+          postList.innerHTML = `<div class="empty-msg">구글 Apps Script가 이전 버전입니다.<br>google-apps-script.gs 코드를 반영하고 [배포 관리 → 새 버전]으로 배포해 주세요.</div>`;
+          return;
+        }
+        allPosts = Array.isArray(data.posts) ? data.posts : [];
+        renderPosts();
+      } catch (err) {
+        postList.innerHTML = `<div class="empty-msg">불러오기 실패: ${escapeHtml(err.message)}</div>`;
+      }
+    }
+
+    function escapeHtml(str) {
+      return String(str || "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function renderPosts() {
+      const filtered = activeFilter === "전체"
+        ? allPosts
+        : allPosts.filter((p) => p.category === activeFilter);
+
+      postCount.textContent = `(${filtered.length})`;
+      postList.innerHTML = "";
+
+      if (!filtered.length) {
+        postList.innerHTML = `<div class="empty-msg">아직 등록된 글이 없어요. 첫 번째 글을 남겨 보세요!</div>`;
+        return;
+      }
+
+      filtered.forEach((post) => {
+        const comments = Array.isArray(post.comments) ? post.comments : [];
+        const isOpen = openComments.has(post.id) || comments.length > 0;
+
+        const article = document.createElement("article");
+        article.className = `post-item${post.pinned ? " pinned" : ""}`;
+
+        const top = document.createElement("div");
+        top.className = "post-meta-top";
+
+        const badges = document.createElement("div");
+        badges.className = "post-badges";
+        if (post.pinned) {
+          const pinBadge = document.createElement("span");
+          pinBadge.className = "badge badge-pin";
+          pinBadge.textContent = "📌 공지 고정";
+          badges.appendChild(pinBadge);
+        }
+        const catBadge = document.createElement("span");
+        catBadge.className = `badge badge-${post.category || "자유"}`;
+        catBadge.textContent = post.category || "자유";
+        badges.appendChild(catBadge);
+
+        const authorTime = document.createElement("span");
+        authorTime.className = "post-author-time";
+        authorTime.textContent = `${post.author || "가족"} · ${post.createdAt || ""}`;
+
+        top.appendChild(badges);
+        top.appendChild(authorTime);
+
+        const titleEl = document.createElement("h3");
+        titleEl.className = "post-title";
+        titleEl.textContent = post.title || "";
+
+        const contentEl = document.createElement("p");
+        contentEl.className = "post-content";
+        contentEl.textContent = post.content || "";
+
+        const actions = document.createElement("div");
+        actions.className = "post-actions";
+
+        const leftGroup = document.createElement("div");
+        leftGroup.className = "action-group";
+
+        const likeBtn = document.createElement("button");
+        likeBtn.type = "button";
+        likeBtn.className = "action-btn";
+        likeBtn.textContent = `❤️ 좋아요 ${post.likes || 0}`;
+        likeBtn.onclick = async () => {
+          likeBtn.disabled = true;
+          try {
+            const res = await apiPost({ action: "likePost", pin: pinInput.value.trim(), postId: post.id });
+            post.likes = res.likes;
+            likeBtn.textContent = `❤️ 좋아요 ${post.likes}`;
+          } catch (err) {
+            showStatus(err.message, "err");
+          } finally {
+            likeBtn.disabled = false;
+          }
+        };
+
+        const toggleCmtBtn = document.createElement("button");
+        toggleCmtBtn.type = "button";
+        toggleCmtBtn.className = "action-btn";
+        toggleCmtBtn.textContent = `💬 댓글 ${comments.length}`;
+        toggleCmtBtn.onclick = () => {
+          if (commentsBox.style.display === "none") {
+            openComments.add(post.id);
+            commentsBox.style.display = "block";
+          } else {
+            openComments.delete(post.id);
+            commentsBox.style.display = "none";
+          }
+        };
+
+        leftGroup.appendChild(likeBtn);
+        leftGroup.appendChild(toggleCmtBtn);
+
+        const delBtn = document.createElement("button");
+        delBtn.type = "button";
+        delBtn.className = "action-btn delete-btn";
+        delBtn.textContent = "삭제";
+        delBtn.onclick = async () => {
+          if (!confirm("이 게시글을 삭제할까요?")) return;
+          delBtn.disabled = true;
+          try {
+            await apiPost({ action: "deletePost", pin: pinInput.value.trim(), postId: post.id });
+            clearStatus();
+            await loadPosts();
+          } catch (err) {
+            showStatus(`삭제 오류: ${err.message}`, "err");
+            delBtn.disabled = false;
+          }
+        };
+
+        actions.appendChild(leftGroup);
+        actions.appendChild(delBtn);
+
+        // 댓글 영역
+        const commentsBox = document.createElement("div");
+        commentsBox.className = "comments-box";
+        commentsBox.style.display = isOpen ? "block" : "none";
+
+        if (comments.length) {
+          const cmtList = document.createElement("div");
+          cmtList.className = "comment-list";
+          comments.forEach((cmt) => {
+            const cItem = document.createElement("div");
+            cItem.className = "comment-item";
+
+            const cTop = document.createElement("div");
+            cTop.className = "comment-top";
+
+            const cLeft = document.createElement("div");
+            const cAuthor = document.createElement("span");
+            cAuthor.className = "comment-author";
+            cAuthor.textContent = cmt.author || "가족";
+            const cTime = document.createElement("span");
+            cTime.className = "comment-time";
+            cTime.textContent = ` · ${cmt.createdAt || ""}`;
+            cLeft.appendChild(cAuthor);
+            cLeft.appendChild(cTime);
+
+            const cDel = document.createElement("button");
+            cDel.type = "button";
+            cDel.className = "comment-del";
+            cDel.textContent = "✕";
+            cDel.title = "댓글 삭제";
+            cDel.onclick = async () => {
+              if (!confirm("이 댓글을 삭제할까요?")) return;
+              try {
+                await apiPost({
+                  action: "deleteComment",
+                  pin: pinInput.value.trim(),
+                  postId: post.id,
+                  commentId: cmt.id
+                });
+                await loadPosts();
+              } catch (err) {
+                showStatus(`댓글 삭제 오류: ${err.message}`, "err");
+              }
+            };
+
+            cTop.appendChild(cLeft);
+            cTop.appendChild(cDel);
+
+            const cText = document.createElement("div");
+            cText.className = "comment-text";
+            cText.textContent = cmt.text || "";
+
+            cItem.appendChild(cTop);
+            cItem.appendChild(cText);
+            cmtList.appendChild(cItem);
+          });
+          commentsBox.appendChild(cmtList);
+        }
+
+        const cForm = document.createElement("form");
+        cForm.className = "comment-form";
+
+        const cInput = document.createElement("input");
+        cInput.type = "text";
+        cInput.maxLength = 1000;
+        cInput.placeholder = "댓글을 입력하세요...";
+
+        const cSubmit = document.createElement("button");
+        cSubmit.type = "submit";
+        cSubmit.textContent = "등록";
+
+        cForm.addEventListener("submit", async (e) => {
+          e.preventDefault();
+          const text = cInput.value.trim();
+          const pin = pinInput.value.trim();
+          if (!text) return;
+          if (!pin) {
+            showStatus("비밀번호 4자리를 입력해 주세요.", "err");
+            return;
+          }
+          cSubmit.disabled = true;
+          try {
+            openComments.add(post.id);
+            await apiPost({
+              action: "addComment",
+              pin,
+              postId: post.id,
+              author: authorInput.value.trim() || "가족",
+              text
+            });
+            await loadPosts();
+          } catch (err) {
+            showStatus(`댓글 등록 오류: ${err.message}`, "err");
+            cSubmit.disabled = false;
+          }
+        });
+
+        cForm.appendChild(cInput);
+        cForm.appendChild(cSubmit);
+        commentsBox.appendChild(cForm);
+
+        article.appendChild(top);
+        article.appendChild(titleEl);
+        article.appendChild(contentEl);
+        article.appendChild(actions);
+        article.appendChild(commentsBox);
+        postList.appendChild(article);
+      });
+    }
+
+    refreshBtn.addEventListener("click", loadPosts);
+
+    if (pinInput.value.trim().length === 4) {
+      loadPosts();
+    }
+  </script>
+</body>
+</html>
