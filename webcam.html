@@ -67,6 +67,35 @@
       border-radius: 999px;
     }
 
+    /* 첫 접속 보안 안내 배너 (접을 수 있게 컴팩트하게) */
+    .notice-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      background: #fffbeb;
+      border: 1px solid #fde68a;
+      border-radius: 13px;
+      padding: 9px 12px;
+      margin-bottom: 10px;
+      font-size: 0.76rem;
+      color: #92400e;
+      flex-wrap: wrap;
+    }
+    .notice-bar strong { color: #78350f; }
+    .notice-btn {
+      text-decoration: none;
+      background: #f59e0b;
+      color: #ffffff;
+      font-size: 0.74rem;
+      font-weight: 800;
+      padding: 5px 10px;
+      border-radius: 999px;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    .notice-btn:hover { background: #d97706; }
+
     /* 메인 슬로프 지도 카드 */
     .map-card {
       background: var(--card);
@@ -148,10 +177,13 @@
       cursor: pointer;
       transition: transform 0.14s ease, background 0.14s ease, box-shadow 0.14s ease;
       z-index: 2;
+      padding: 0;
+      font-family: inherit;
     }
     .map-pin:hover,
     .map-pin:focus-visible,
-    .map-pin.highlight {
+    .map-pin.highlight,
+    .map-pin.active {
       transform: translate(-50%, -50%) scale(1.25);
       background: #0284c7;
       box-shadow: 0 0 0 4px rgba(2, 132, 199, 0.32), 0 4px 12px rgba(15, 23, 42, 0.4);
@@ -251,6 +283,10 @@
       background: #ffffff;
       text-decoration: none;
       color: inherit;
+      cursor: pointer;
+      width: 100%;
+      text-align: left;
+      font-family: inherit;
       transition: border-color 0.14s ease, background 0.14s ease;
     }
     .cam-row:hover {
@@ -307,6 +343,160 @@
       color: var(--primary);
       flex-shrink: 0;
     }
+
+    /* 인페이지 팝업 컨트롤 모달 */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.56);
+      backdrop-filter: blur(4px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 100;
+    }
+    .modal-backdrop.open {
+      display: flex;
+    }
+    .modal-box {
+      width: 100%;
+      max-width: 420px;
+      background: #ffffff;
+      border-radius: 20px;
+      overflow: hidden;
+      box-shadow: 0 20px 44px rgba(15, 23, 42, 0.3);
+      animation: popIn 0.16s ease-out;
+    }
+    @keyframes popIn {
+      from { opacity: 0; transform: translateY(8px) scale(0.97); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    .modal-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 14px 16px;
+      background: linear-gradient(135deg, #0f172a, #0369a1);
+      color: #ffffff;
+    }
+    .modal-head-info {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      min-width: 0;
+    }
+    .modal-cam-num {
+      background: #ef4444;
+      color: #ffffff;
+      font-size: 0.76rem;
+      font-weight: 800;
+      padding: 3px 9px;
+      border-radius: 999px;
+      flex-shrink: 0;
+    }
+    .modal-title {
+      margin: 0;
+      font-size: 1rem;
+      font-weight: 800;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .modal-close {
+      border: none;
+      background: rgba(255, 255, 255, 0.18);
+      color: #ffffff;
+      width: 30px;
+      height: 30px;
+      border-radius: 999px;
+      font-size: 0.95rem;
+      font-weight: 800;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+    .modal-body {
+      padding: 16px;
+    }
+    .modal-status {
+      padding: 11px 13px;
+      border-radius: 12px;
+      font-size: 0.84rem;
+      font-weight: 700;
+      margin-bottom: 12px;
+      line-height: 1.45;
+    }
+    .modal-status.ok {
+      background: #f0f9ff;
+      color: #0369a1;
+      border: 1px solid #bae6fd;
+    }
+    .modal-status.warn {
+      background: #fef2f2;
+      color: #b91c1c;
+      border: 1px solid #fecaca;
+    }
+    .modal-actions {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+    .modal-btn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      width: 100%;
+      border-radius: 12px;
+      padding: 11px 14px;
+      font-size: 0.88rem;
+      font-weight: 800;
+      text-decoration: none;
+      cursor: pointer;
+      border: none;
+      font-family: inherit;
+    }
+    .modal-btn-primary {
+      background: var(--primary);
+      color: #ffffff;
+    }
+    .modal-btn-primary:hover { background: var(--primary-dark); }
+    .modal-btn-amber {
+      background: #fffbeb;
+      color: #92400e;
+      border: 1px solid #fcd34d;
+    }
+    .modal-btn-amber:hover { background: #fef3c7; }
+    .modal-help {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 11px;
+      padding: 10px 12px;
+      font-size: 0.76rem;
+      color: #475569;
+      line-height: 1.5;
+      margin-bottom: 12px;
+    }
+    .modal-help strong { color: var(--text); }
+    .modal-nav {
+      display: flex;
+      gap: 8px;
+    }
+    .modal-nav-btn {
+      flex: 1;
+      border: 1px solid var(--border);
+      background: #f8fafc;
+      color: var(--text);
+      border-radius: 10px;
+      padding: 9px 10px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      cursor: pointer;
+      font-family: inherit;
+    }
+    .modal-nav-btn:hover { background: #f1f5f9; }
   </style>
 </head>
 <body>
@@ -315,15 +505,23 @@
       <a class="back-link" href="./index.html">← 메인으로</a>
       <div class="top-right">
         <span class="clock-pill" id="clockPill">실시간</span>
-        <a class="mini-ext" href="https://www.high1.com/ski/slopeView.do?key=748&mode=p" target="_blank" rel="noopener noreferrer">공식 사이트 ↗</a>
+        <a class="mini-ext" href="https://www.high1.com/ski/slopeView.do?key=748&mode=p" target="_blank" rel="noopener">공식 사이트 ↗</a>
       </div>
+    </div>
+
+    <!-- 첫 접속 보안 안내 -->
+    <div class="notice-bar">
+      <div>
+        <strong>💡 첫 클릭 시 영상이 안 뜬다면?</strong> 브라우저 보안(HTTP 영상) 때문에 <strong>공식 페이지를 1번만 열어둔 뒤</strong> 번호를 누르면 바로 팝업으로 재생됩니다.
+      </div>
+      <a class="notice-btn" href="https://www.high1.com/ski/slopeView.do?key=748&mode=p" target="_blank" rel="noopener">공식 페이지 1회 열기 ↗</a>
     </div>
 
     <!-- 하이원 슬로프 실시간 웹캠 지도 -->
     <section class="map-card">
       <div class="map-head">
         <h1 class="map-head-title"><span class="live-dot"></span> 하이원 실시간 슬로프 웹캠</h1>
-        <span class="map-head-sub">번호 클릭 → 바로 재생</span>
+        <span class="map-head-sub">번호 클릭 → 팝업 재생</span>
       </div>
 
       <div class="map-stage" id="mapStage">
@@ -331,7 +529,7 @@
       </div>
 
       <div class="map-foot">
-        <span>🔴 지도의 <strong>1~18번</strong>을 누르면 하이원 공식 웹캠이 바로 열립니다</span>
+        <span>🔴 지도의 <strong>1~18번</strong>을 누르면 하이원 공식 웹캠이 팝업 창으로 열립니다</span>
         <span>※ 30초 재생 후 자동 종료</span>
       </div>
     </section>
@@ -340,7 +538,7 @@
     <section class="card">
       <div class="section-head">
         <h2>번호별 웹캠 바로가기 (1~18)</h2>
-        <a class="weather-link" href="https://weather.naver.com/today/01770253" target="_blank" rel="noopener noreferrer">🌡️ 고한 날씨 ↗</a>
+        <a class="weather-link" href="https://weather.naver.com/today/01770253" target="_blank" rel="noopener">🌡️ 고한 날씨 ↗</a>
       </div>
 
       <div class="filter-row" id="filterRow">
@@ -354,10 +552,47 @@
     </section>
   </div>
 
+  <!-- 웹캠 팝업 컨트롤 & 보안 안내 모달 -->
+  <div class="modal-backdrop" id="camModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-box">
+      <div class="modal-head">
+        <div class="modal-head-info">
+          <span class="modal-cam-num" id="modalCamNum">CAM 3</span>
+          <h3 class="modal-title" id="modalTitle">하이원 탑</h3>
+        </div>
+        <button type="button" class="modal-close" id="modalCloseBtn" aria-label="닫기">✕</button>
+      </div>
+      <div class="modal-body">
+        <div class="modal-status ok" id="modalStatus">
+          📹 하이원 실시간 웹캠 팝업 창을 열었습니다.
+        </div>
+
+        <div class="modal-actions">
+          <a class="modal-btn modal-btn-primary" id="modalDirectBtn" href="#" target="high1_webcam_popup">
+            ▶️ 웹캠 팝업 다시 열기
+          </a>
+          <a class="modal-btn modal-btn-amber" href="https://www.high1.com/ski/slopeView.do?key=748&mode=p" target="_blank" rel="noopener">
+            🔓 안 열릴 때: 하이원 공식 페이지 1회 열기 ↗
+          </a>
+        </div>
+
+        <div class="modal-help">
+          <strong>왜 처음 한 번 안 열릴 수 있나요?</strong><br />
+          하이원 웹캠 영상은 <strong>HTTP 방식</strong>이라, 브라우저 보안 설정(HTTPS 우선 모드)이나 팝업 차단 때문에 첫 클릭 시 화면이 멈출 수 있습니다. 위 <strong>공식 페이지</strong>를 한 번 열어 확인하신 뒤 다시 누르면 이후 모든 번호가 팝업으로 바로 열립니다.
+        </div>
+
+        <div class="modal-nav">
+          <button type="button" class="modal-nav-btn" id="prevCamBtn">← 이전 번호</button>
+          <button type="button" class="modal-nav-btn" id="nextCamBtn">다음 번호 →</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
   <script>
-    // 하이원 공식 홈페이지 winCamOpen(ch)와 동일한 개별 웹캠 팝업 주소
+    // HTTPS 진입 → 하이원 서버의 공식 302 리다이렉트를 통해 웹캠 팝업 실행
     function getCamUrl(ch) {
-      return `http://www.high1.com/webcam/pop_webcam.do?ch=${ch}`;
+      return `https://www.high1.com/webcam/pop_webcam.do?ch=${ch}`;
     }
 
     const CAMERAS = [
@@ -384,8 +619,20 @@
     const mapStage = document.getElementById("mapStage");
     const camList = document.getElementById("camList");
     const clockPill = document.getElementById("clockPill");
+    const camModal = document.getElementById("camModal");
+    const modalCamNum = document.getElementById("modalCamNum");
+    const modalTitle = document.getElementById("modalTitle");
+    const modalStatus = document.getElementById("modalStatus");
+    const modalDirectBtn = document.getElementById("modalDirectBtn");
+    const modalCloseBtn = document.getElementById("modalCloseBtn");
+    const prevCamBtn = document.getElementById("prevCamBtn");
+    const nextCamBtn = document.getElementById("nextCamBtn");
+
     const pinMap = new Map();
     let activeFilter = "전체";
+    let currentCamId = null;
+    let countdownTimer = null;
+    let lastPopupBlocked = false;
 
     function updateClock() {
       const now = new Date();
@@ -395,20 +642,114 @@
     updateClock();
     setInterval(updateClock, 15000);
 
+    function clearCountdown() {
+      if (countdownTimer) {
+        clearInterval(countdownTimer);
+        countdownTimer = null;
+      }
+    }
+
+    function openWebcamPopup(cam) {
+      currentCamId = cam.id;
+      const url = getCamUrl(cam.id);
+
+      pinMap.forEach((el, id) => {
+        el.classList.toggle("active", id === cam.id);
+      });
+
+      // 하이원 공식 winCamOpen(ch)와 동일한 680x550 중앙 팝업 창 (같은 이름 재사용으로 탭 난립 방지)
+      const width = 680;
+      const height = 550;
+      const left = Math.max(0, Math.round((window.screen.width - width) / 2));
+      const top = Math.max(0, Math.round((window.screen.height - height) / 2));
+      const features = `width=${width},height=${height},left=${left},top=${top},resizable=yes,scrollbars=yes`;
+
+      let popupWin = null;
+      try {
+        popupWin = window.open(url, "high1_webcam_popup", features);
+        if (popupWin) popupWin.focus();
+      } catch (e) {}
+
+      // 모달 정보 갱신 및 표시
+      modalCamNum.textContent = `CAM ${cam.id}`;
+      modalTitle.textContent = `${cam.name} (${cam.level})`;
+      modalDirectBtn.href = url;
+      camModal.classList.add("open");
+
+      clearCountdown();
+
+      if (!popupWin || popupWin.closed || typeof popupWin.closed === "undefined") {
+        lastPopupBlocked = true;
+        modalDirectBtn.target = "_blank";
+        modalDirectBtn.textContent = "▶️ 새 창으로 웹캠 바로 열기 ↗";
+        modalStatus.className = "modal-status warn";
+        modalStatus.textContent = "⚠️ 브라우저에서 팝업이 차단되었습니다. 아래 버튼을 눌러 바로 열어 주세요.";
+      } else {
+        lastPopupBlocked = false;
+        modalDirectBtn.target = "high1_webcam_popup";
+        modalDirectBtn.textContent = "▶️ 웹캠 팝업 다시 열기";
+        let sec = 30;
+        modalStatus.className = "modal-status ok";
+        modalStatus.textContent = `🟢 ${cam.id}번 ${cam.name} 팝업 창을 열었습니다. (약 ${sec}초 후 자동 종료)`;
+        countdownTimer = setInterval(() => {
+          sec--;
+          if (sec <= 0) {
+            clearCountdown();
+            modalStatus.textContent = "⏱️ 30초 재생이 종료되었습니다. 계속 보시려면 아래 [웹캠 팝업 다시 열기]를 눌러 주세요.";
+          } else {
+            modalStatus.textContent = `🟢 ${cam.id}번 ${cam.name} 팝업 창을 열었습니다. (약 ${sec}초 후 자동 종료)`;
+          }
+        }, 1000);
+      }
+    }
+
+    function closeModal() {
+      clearCountdown();
+      camModal.classList.remove("open");
+    }
+
+    modalCloseBtn.addEventListener("click", closeModal);
+    camModal.addEventListener("click", (e) => {
+      if (e.target === camModal) closeModal();
+    });
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") closeModal();
+    });
+
+    modalDirectBtn.addEventListener("click", (e) => {
+      if (lastPopupBlocked) return; // 팝업 차단 환경에서는 기본 링크 새 창 열기 허용
+      e.preventDefault();
+      const cam = CAMERAS.find((c) => c.id === currentCamId);
+      if (cam) openWebcamPopup(cam);
+    });
+
+    prevCamBtn.addEventListener("click", () => {
+      if (currentCamId == null) return;
+      const idx = CAMERAS.findIndex((c) => c.id === currentCamId);
+      const nextIdx = (idx - 1 + CAMERAS.length) % CAMERAS.length;
+      openWebcamPopup(CAMERAS[nextIdx]);
+    });
+
+    nextCamBtn.addEventListener("click", () => {
+      if (currentCamId == null) return;
+      const idx = CAMERAS.findIndex((c) => c.id === currentCamId);
+      const nextIdx = (idx + 1) % CAMERAS.length;
+      openWebcamPopup(CAMERAS[nextIdx]);
+    });
+
     // 지도 위 1~18번 클릭 핀 생성
     CAMERAS.forEach((cam) => {
-      const a = document.createElement("a");
-      a.className = "map-pin";
-      a.href = getCamUrl(cam.id);
-      a.target = "_blank";
-      a.rel = "noopener noreferrer";
-      a.style.left = `${cam.x}%`;
-      a.style.top = `${cam.y}%`;
-      a.textContent = String(cam.id);
-      a.title = `${cam.id}번 ${cam.name} 실시간 웹캠 보기`;
-      a.setAttribute("aria-label", `${cam.id}번 ${cam.name} 실시간 웹캠 보기`);
-      mapStage.appendChild(a);
-      pinMap.set(cam.id, a);
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "map-pin";
+      btn.style.left = `${cam.x}%`;
+      btn.style.top = `${cam.y}%`;
+      btn.textContent = String(cam.id);
+      btn.title = `${cam.id}번 ${cam.name} 실시간 웹캠 팝업 열기`;
+      btn.setAttribute("aria-label", `${cam.id}번 ${cam.name} 실시간 웹캠 팝업 열기`);
+      btn.addEventListener("click", () => openWebcamPopup(cam));
+      mapStage.appendChild(btn);
+      pinMap.set(cam.id, btn);
     });
 
     function getFiltered() {
@@ -422,11 +763,9 @@
       const list = getFiltered();
       camList.innerHTML = "";
       list.forEach((cam) => {
-        const a = document.createElement("a");
-        a.className = "cam-row";
-        a.href = getCamUrl(cam.id);
-        a.target = "_blank";
-        a.rel = "noopener noreferrer";
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "cam-row";
 
         const left = document.createElement("div");
         left.className = "cam-row-left";
@@ -458,21 +797,22 @@
 
         const openCue = document.createElement("span");
         openCue.className = "cam-open";
-        openCue.textContent = "보기 ↗";
+        openCue.textContent = "팝업 ↗";
 
-        a.appendChild(left);
-        a.appendChild(openCue);
+        btn.appendChild(left);
+        btn.appendChild(openCue);
 
-        a.addEventListener("mouseenter", () => {
+        btn.addEventListener("click", () => openWebcamPopup(cam));
+        btn.addEventListener("mouseenter", () => {
           const pin = pinMap.get(cam.id);
           if (pin) pin.classList.add("highlight");
         });
-        a.addEventListener("mouseleave", () => {
+        btn.addEventListener("mouseleave", () => {
           const pin = pinMap.get(cam.id);
           if (pin) pin.classList.remove("highlight");
         });
 
-        camList.appendChild(a);
+        camList.appendChild(btn);
       });
     }
 
