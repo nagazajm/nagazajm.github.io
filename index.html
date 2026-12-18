@@ -343,21 +343,6 @@
       background: #ef4444;
       box-shadow: 0 0 0 2px #fee2e2;
     }
-
-    /* 104동 지상주차장 충전 현황 버튼 */
-    .floating-ev {
-      border: 1.5px solid #a7f3d0;
-      color: #065f46;
-    }
-    .floating-ev:hover {
-      transform: translateY(-2px);
-      border-color: #10b981;
-      box-shadow: 0 12px 26px rgba(16, 185, 129, 0.24);
-    }
-    .floating-ev .floating-dot {
-      background: #10b981;
-      box-shadow: 0 0 0 2px #d1fae5;
-    }
   </style>
 </head>
 <body>
@@ -442,7 +427,7 @@
     <footer>2026-2027 우리 가족의 특별한 겨울 여행</footer>
   </div>
 
-  <!-- 우측 하단 플로팅 메뉴: 하이원 슬로프 웹캠 + 104동 충전 현황 -->
+  <!-- 우측 하단 플로팅 메뉴: 하이원 슬로프 웹캠 -->
   <div class="floating-dock" aria-label="실시간 바로가기">
     <a
       id="webcamLink"
@@ -455,27 +440,9 @@
       <span class="floating-icon">📹</span>
       <span class="floating-label">슬로프<br />실시간웹캠</span>
     </a>
-
-    <a
-      id="evLink"
-      class="floating-box floating-ev"
-      href="http://ys-eng.synology.me:8000"
-      target="_blank"
-      rel="noopener noreferrer"
-      title="104동 지상주차장 충전 현황"
-      aria-label="104동 지상주차장 충전 현황"
-    >
-      <span class="floating-dot" aria-hidden="true"></span>
-      <span class="floating-icon">⚡</span>
-      <span class="floating-label">104동<br />충전현황</span>
-    </a>
   </div>
 
   <script>
-    // ev-charge 대시보드 영구 DDNS 주소
-    const CHARGE_URL = "http://ys-eng.synology.me:8000";
-    document.getElementById("evLink").href = CHARGE_URL;
-
     // 하이원 여행 D-Day 자동 계산 (2026-12-27 기준)
     (function updateDday() {
       const target = new Date(2026, 11, 27);
